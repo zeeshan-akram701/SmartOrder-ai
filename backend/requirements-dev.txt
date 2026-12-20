@@ -1,3 +1,5 @@
 -r requirements.txt
 pytest==9.2.0
 httpx==0.29.0
+# Only for scripts/make_test_voices.py (makes synthetic test voices, needs internet once)
+edge-tts==7.4.2

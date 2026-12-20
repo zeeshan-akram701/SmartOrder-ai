@@ -58,3 +58,31 @@ def test_raw_phrase_is_kept():
     line = parse_order_text("2 Ture Cheeni")[0]
     assert line.raw_phrase == "2 ture cheeni"
     assert line.unit_raw == "ture"
+
+
+def test_price_becomes_variant_not_a_second_line():
+    lines = parse_order_text("5 box super cake 20 rupees waly")
+    assert len(lines) == 1
+    assert (lines[0].quantity, lines[0].unit, lines[0].product_phrase) == (5, "box", "super cake")
+    assert lines[0].variant == "Rs 20 pack"
+
+
+def test_photo_sample_lists():
+    assert simple("2 bags sugar\n4 box biscuits") == [(2, "bori", "sugar"), (4, "box", "biscuits")]
+    assert simple("Teen carton oil do cartoon biscuits. Panch cartoon garam masala ka.") == [
+        (3, "carton", "oil"), (2, "carton", "biscuits"), (5, "carton", "garam masala")]
+    urdu = "آج کا سامان\n• آئل ٦ کارٹن\n• چینی 2 بوریاں\n• آٹا 20 کلو"
+    assert simple(urdu) == [(6, "carton", "آئل"), (2, "bori", "چینی"), (20, "kg", "آٹا")]
+
+
+def test_wrapped_line_is_joined():
+    assert simple("do carton\nbiscuits") == [(2, "carton", "biscuits")]
+
+
+def test_speech_spellings():
+    # Whisper writes Urdu words in different ways; sound-alike letters are accepted
+    assert simple("بھائی ٹین پیٹی کوکنگ آئل") == [(3, "peti", "کوکنگ آئل")]
+    assert simple("پاچ پیکٹ گرم مسالحہ") == [(5, "packet", "گرم مسالحہ")]
+    assert simple("دھائی کلو بیسن") == [(2.5, "kg", "بیسن")]
+    assert simple("بیس کلو بیسن") == [(20, "kg", "بیسن")]  # besan is not a number
+    assert simple("Please send 10 kg rice to dozen eggs") == [(10, "kg", "rice"), (2, "darjan", "eggs")]

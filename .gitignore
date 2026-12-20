@@ -24,10 +24,15 @@ datasets/raw/
 *.ogg
 *.m4a
 *.opus
+# Synthetic test voices (made by scripts/make_test_voices.py) are safe to commit
+!datasets/evaluation/voice/*.mp3
 
-# Model weights
-models/**/*.bin
-models/**/*.pt
+# Model weights (downloaded or your own fine-tuned models)
+models/
+*.onnx
+*.safetensors
+*.bin
+*.pt
 
 # Editors / OS
 .vscode/

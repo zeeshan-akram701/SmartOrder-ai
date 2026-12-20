@@ -1,0 +1,21 @@
+{
+  "_comment": "Synthetic voice orders for evaluation. Audio made with neural TTS (scripts/make_test_voices.py). 'expect' lists [sku, quantity, unit]. No real customer data.",
+  "cases": [
+    {"id": "ur01_basic", "voice": "ur-PK-AsadNeural", "text": "دو توڑے چینی، پانچ کلو آٹا اور ایک درجن انڈے۔", "expect": [["SUG-001", 2, "tura"], ["FLR-001", 5, "kg"], ["EGG-001", 1, "darjan"]]},
+    {"id": "ur02_female", "voice": "ur-PK-UzmaNeural", "text": "بھائی، تین پیٹی کوکنگ آئل اور دو بوری آٹا بھیج دیں۔", "expect": [["OIL-001", 3, "peti"], ["FLR-001", 2, "bori"]]},
+    {"id": "ur03_tura_all", "voice": "ur-PK-AsadNeural", "text": "پانچ توڑے آٹا، تین توڑے کالے چنے، دو توڑے سفید چنے۔", "expect": [["FLR-001", 5, "tura"], ["PUL-006", 3, "tura"], ["PUL-005", 2, "tura"]]},
+    {"id": "ur04_daal", "voice": "ur-PK-UzmaNeural", "text": "دال مسور دس کلو، دال ماش پانچ کلو، اور دال چنا بیس کلو چاہیے۔", "expect": [["PUL-002", 10, "kg"], ["PUL-003", 5, "kg"], ["PUL-001", 20, "kg"]]},
+    {"id": "ur05_brands", "voice": "ur-PK-AsadNeural", "text": "دو پیٹی کوثر آئل، دو پیٹی کوثر گھی، دس ڈبے سپر بسکٹ۔", "expect": [["OIL-002", 2, "peti"], ["GHE-002", 2, "peti"], ["BIS-002", 10, "box"]]},
+    {"id": "ur06_fractions", "voice": "ur-PK-UzmaNeural", "text": "ڈھائی کلو بیسن، ڈیڑھ کلو میدہ اور آدھا کلو ہلدی۔", "expect": [["FLR-003", 2.5, "kg"], ["FLR-002", 1.5, "kg"], ["SPC-002", 0.5, "kg"]]},
+    {"id": "ur07_spices", "voice": "ur-PK-AsadNeural", "text": "ایک کلو لال مرچ، پانچ پیکٹ گرم مصالحہ، اور تین پیکٹ نمک۔", "expect": [["SPC-001", 1, "kg"], ["SPC-003", 5, "packet"], ["SAL-001", 3, "packet"]]},
+    {"id": "ur08_drinks", "voice": "ur-PK-UzmaNeural", "text": "دو پیٹی منرل واٹر اور ایک پیٹی کولڈ ڈرنک۔", "expect": [["WTR-001", 2, "peti"], ["DRK-001", 1, "peti"]]},
+    {"id": "ur09_long", "voice": "ur-PK-AsadNeural", "text": "آج کا سامان لکھیں۔ دو بوری چینی، چھ کارٹن آئل، بیس کلو آٹا، دس کلو باسمتی چاول، پانچ کلو دال مونگ، دو درجن چائے کی پتی، اور پانچ ڈبے سپر کیک بیس روپے والے۔", "expect": [["SUG-001", 2, "bori"], ["OIL-001", 6, "carton"], ["FLR-001", 20, "kg"], ["RIC-001", 10, "kg"], ["PUL-004", 5, "kg"], ["TEA-001", 2, "darjan"], ["CAK-001", 5, "box"]]},
+    {"id": "ur10_fast", "voice": "ur-PK-UzmaNeural", "rate": "+25%", "text": "چار کلو چینی، دو کلو گڑ، ایک درجن صابن نہانے والا۔", "expect": [["SUG-001", 4, "kg"], ["GUR-001", 2, "kg"], ["SOP-001", 1, "darjan"]]},
+    {"id": "ur11_noisy", "voice": "ur-PK-AsadNeural", "noise": 0.08, "text": "تین بوری آٹا، دو توڑے چینی، ایک پیٹی دودھ۔", "expect": [["FLR-001", 3, "bori"], ["SUG-001", 2, "tura"], ["MLK-001", 1, "peti"]]},
+    {"id": "ur12_indian_accent", "voice": "ur-IN-SalmanNeural", "text": "دو کلو چینی، تین پیکٹ چائے کی پتی، ایک درجن ماچس۔", "expect": [["SUG-001", 2, "kg"], ["TEA-001", 3, "packet"], ["MAT-001", 1, "darjan"]]},
+    {"id": "en01_basic", "voice": "en-IN-PrabhatNeural", "text": "Three cartons of oil, two bags of sugar, five packets of tea and four boxes of biscuits.", "expect": [["OIL-001", 3, "carton"], ["SUG-001", 2, "bori"], ["TEA-001", 5, "packet"], ["BIS-001", 4, "box"]]},
+    {"id": "en02_female", "voice": "en-IN-NeerjaNeural", "text": "Please send ten kg basmati rice, two dozen eggs and six bottles of mineral water.", "expect": [["RIC-001", 10, "kg"], ["EGG-001", 2, "darjan"], ["WTR-001", 6, "bottle"]]},
+    {"id": "mix01_codeswitch", "voice": "ur-PK-AsadNeural", "text": "تین کارٹن آئل، دو کارٹن بسکٹ، پانچ کارٹن گرم مصالحہ۔", "expect": [["OIL-001", 3, "carton"], ["BIS-001", 2, "carton"], ["SPC-003", 5, "carton"]]},
+    {"id": "ur13_correction", "voice": "ur-PK-UzmaNeural", "text": "دو کلو چینی، نہیں نہیں، تین کلو چینی کر دیں۔", "expect": [["SUG-001", 3, "kg"]], "known_limit": "Spoken corrections ('nahi, teen kar dein') are not understood yet."}
+  ]
+}

@@ -7,3 +7,19 @@ psycopg[binary]==3.3.10
 pydantic==2.14.4
 pydantic-settings==2.16.4
 rapidfuzz==4.0.1
+python-multipart==0.0.37
+
+# --- Voice (Phase 5): runs locally on CPU, no cloud API ---
+faster-whisper==1.2.1
+# faster-whisper 1.2.1 breaks with PyAV 16+, so keep av below 16
+av>=15,<16
+
+# --- Photos / OCR (Phase 6): runs locally on CPU, no cloud API ---
+rapidocr_onnxruntime==1.2.3
+onnxruntime==1.32.0
+opencv-python==5.1.0.95
+pillow==13.0.0
+numpy==2.5.5
+# Only for the optional TrOCR handwriting model (OCR_PROVIDER=trocr)
+tokenizers==0.23.3
+huggingface_hub==2.8.0

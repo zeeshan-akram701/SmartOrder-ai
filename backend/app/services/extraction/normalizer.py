@@ -35,3 +35,23 @@ def normalize_phrase(text: str) -> str:
     text = normalize_text(text)
     text = re.sub(r"[-.,/:;،]", " ", text)
     return re.sub(r"\s+", " ", text).strip()
+
+
+# Urdu letters that sound the same (or that speech/OCR mix up). Mapping each group
+# to one letter gives a "sound key": سابن and صابن, میرچ and مرچ get the same key.
+_URDU_SOUND = str.maketrans({
+    "ٹ": "ت", "ط": "ت", "ڈ": "د", "ڑ": "ر", "ث": "س", "ص": "س", "ذ": "ز", "ض": "ز", "ظ": "ز",
+    "ح": "ہ", "ھ": "ہ", "ۃ": "ہ", "ع": "ا", "آ": "ا", "أ": "ا", "إ": "ا", "ئ": "ی", "ے": "ی",
+    "ى": "ی", "ي": "ی", "ؤ": "و", "ق": "ک", "ك": "ک", "ں": "ن",
+})
+
+
+def has_urdu(text: str) -> bool:
+    return bool(re.search(r"[\u0600-\u06ff]", text))
+
+
+def urdu_key(text: str) -> str:
+    """Sound key for Urdu-script text (Latin text is returned unchanged)."""
+    key = normalize_phrase(text).translate(_URDU_SOUND)
+    key = re.sub(r"(.)\1+", r"\1", key)  # doubled letters
+    return key.replace(" ", "")

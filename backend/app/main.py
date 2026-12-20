@@ -20,10 +20,11 @@ async def lifespan(app: FastAPI):
     if settings.seed_on_startup:
         try:
             from app.db.session import get_sessionmaker
-            from app.seed.load import seed_if_empty
+            from app.seed.load import seed
 
             with get_sessionmaker()() as db:
-                seed_if_empty(db)
+                # Safe to repeat: keeps the DB in step with data/catalogue.json + units.json
+                seed(db)
         except Exception:  # noqa: BLE001
             logger.exception("Could not seed the catalogue. Did you run 'alembic upgrade head'?")
     yield

@@ -29,6 +29,53 @@ class OrderRequest(Base):
     )
 
     draft: Mapped["OrderDraft | None"] = relationship(back_populates="request", uselist=False)
+    assets: Mapped[list["InputAsset"]] = relationship(back_populates="request", cascade="all, delete-orphan")
+    transcripts: Mapped[list["Transcript"]] = relationship(
+        back_populates="request", cascade="all, delete-orphan", order_by="Transcript.created_at"
+    )
+
+
+class InputAsset(Base):
+    """An uploaded voice note or photo. The file lives on disk (UPLOAD_DIR), not in the DB."""
+
+    __tablename__ = "input_assets"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    request_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("order_requests.id", ondelete="CASCADE"), index=True
+    )
+    kind: Mapped[str] = mapped_column(String(16))  # audio | image
+    storage_key: Mapped[str] = mapped_column(String(300))  # safe generated file name
+    original_filename: Mapped[str | None] = mapped_column(String(300))
+    mime_type: Mapped[str] = mapped_column(String(100))
+    size_bytes: Mapped[int] = mapped_column(Integer)
+    checksum_sha256: Mapped[str] = mapped_column(String(64))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+    request: Mapped[OrderRequest] = relationship(back_populates="assets")
+
+
+class Transcript(Base):
+    """Text that speech-to-text or OCR read from an asset, before the user corrects it."""
+
+    __tablename__ = "transcripts"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    request_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("order_requests.id", ondelete="CASCADE"), index=True
+    )
+    source_type: Mapped[str] = mapped_column(String(16))  # speech | ocr
+    raw_text: Mapped[str] = mapped_column(Text)  # exactly what the model produced
+    corrected_text: Mapped[str | None] = mapped_column(Text)  # after automatic clean-up
+    provider: Mapped[str] = mapped_column(String(64))
+    model: Mapped[str | None] = mapped_column(String(100))
+    language: Mapped[str | None] = mapped_column(String(16))
+    confidence: Mapped[float | None] = mapped_column(Float)
+    duration_ms: Mapped[int | None] = mapped_column(Integer)
+    metadata_json: Mapped[dict | None] = mapped_column(JSON)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+    request: Mapped[OrderRequest] = relationship(back_populates="transcripts")
 
 
 class OrderDraft(Base):
@@ -45,6 +92,8 @@ class OrderDraft(Base):
     status: Mapped[str] = mapped_column(String(16), default="draft")  # draft | confirmed
     customer_name: Mapped[str | None] = mapped_column(String(200))
     note: Mapped[str | None] = mapped_column(Text)
+    # Bits of the message that did not look like an order line (e.g. a heading).
+    ignored_phrases: Mapped[list | None] = mapped_column(JSON)
     confirmed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     updated_at: Mapped[datetime] = mapped_column(
