@@ -1,0 +1,731 @@
+{
+ "_comment": "Demo seed catalogue (~30 common Pakistani kiryana items). Not real MaalHub IDs. 'peti' = how many units are in one peti for that product.",
+ "products": [
+  {
+   "sku": "SUG-001",
+   "name": "Sugar",
+   "name_urdu": "چینی",
+   "category": "sugar",
+   "default_unit": "kg",
+   "aliases": {
+    "en": [
+     "sugar",
+     "white sugar"
+    ],
+    "roman-ur": [
+     "cheeni",
+     "chini",
+     "cheni",
+     "cheene",
+     "shakar",
+     "shakkar"
+    ],
+    "ur": [
+     "چینی",
+     "شکر"
+    ]
+   }
+  },
+  {
+   "sku": "RIC-001",
+   "name": "Basmati Rice",
+   "name_urdu": "باسمتی چاول",
+   "category": "rice",
+   "default_unit": "kg",
+   "aliases": {
+    "en": [
+     "basmati rice",
+     "basmati"
+    ],
+    "roman-ur": [
+     "basmati chawal",
+     "chawal basmati"
+    ],
+    "ur": [
+     "باسمتی چاول",
+     "باسمتی"
+    ]
+   }
+  },
+  {
+   "sku": "RIC-002",
+   "name": "Sella Rice",
+   "name_urdu": "سیلا چاول",
+   "category": "rice",
+   "default_unit": "kg",
+   "aliases": {
+    "en": [
+     "sella rice",
+     "sella"
+    ],
+    "roman-ur": [
+     "sela chawal",
+     "sella chawal",
+     "sela"
+    ],
+    "ur": [
+     "سیلا چاول",
+     "سیلا"
+    ]
+   }
+  },
+  {
+   "sku": "FLR-001",
+   "name": "Wheat Flour (Atta)",
+   "name_urdu": "آٹا",
+   "category": "flour",
+   "default_unit": "kg",
+   "aliases": {
+    "en": [
+     "flour",
+     "wheat flour",
+     "atta"
+    ],
+    "roman-ur": [
+     "aata",
+     "aatta",
+     "atta",
+     "gandum ka atta"
+    ],
+    "ur": [
+     "آٹا",
+     "گندم کا آٹا"
+    ]
+   }
+  },
+  {
+   "sku": "FLR-002",
+   "name": "Maida",
+   "name_urdu": "میدہ",
+   "category": "flour",
+   "default_unit": "kg",
+   "aliases": {
+    "en": [
+     "maida",
+     "white flour",
+     "all purpose flour"
+    ],
+    "roman-ur": [
+     "maida",
+     "mayda",
+     "meda"
+    ],
+    "ur": [
+     "میدہ"
+    ]
+   }
+  },
+  {
+   "sku": "FLR-003",
+   "name": "Besan (Gram Flour)",
+   "name_urdu": "بیسن",
+   "category": "flour",
+   "default_unit": "kg",
+   "aliases": {
+    "en": [
+     "gram flour",
+     "besan"
+    ],
+    "roman-ur": [
+     "besan",
+     "baisan",
+     "besen"
+    ],
+    "ur": [
+     "بیسن"
+    ]
+   }
+  },
+  {
+   "sku": "PUL-001",
+   "name": "Daal Chana",
+   "name_urdu": "دال چنا",
+   "category": "pulses",
+   "default_unit": "kg",
+   "aliases": {
+    "en": [
+     "chana daal",
+     "split chickpeas"
+    ],
+    "roman-ur": [
+     "daal chana",
+     "dal chana",
+     "chana daal",
+     "chana dal",
+     "chane ki daal"
+    ],
+    "ur": [
+     "دال چنا",
+     "چنے کی دال"
+    ]
+   }
+  },
+  {
+   "sku": "PUL-002",
+   "name": "Daal Masoor",
+   "name_urdu": "دال مسور",
+   "category": "pulses",
+   "default_unit": "kg",
+   "aliases": {
+    "en": [
+     "red lentils",
+     "masoor"
+    ],
+    "roman-ur": [
+     "daal masoor",
+     "dal masoor",
+     "masoor daal",
+     "masoor dal",
+     "masoor"
+    ],
+    "ur": [
+     "دال مسور",
+     "مسور"
+    ]
+   }
+  },
+  {
+   "sku": "PUL-003",
+   "name": "Daal Mash",
+   "name_urdu": "دال ماش",
+   "category": "pulses",
+   "default_unit": "kg",
+   "aliases": {
+    "en": [
+     "urad daal",
+     "mash"
+    ],
+    "roman-ur": [
+     "daal mash",
+     "dal mash",
+     "mash daal",
+     "maash",
+     "mash"
+    ],
+    "ur": [
+     "دال ماش",
+     "ماش"
+    ]
+   }
+  },
+  {
+   "sku": "PUL-004",
+   "name": "Daal Moong",
+   "name_urdu": "دال مونگ",
+   "category": "pulses",
+   "default_unit": "kg",
+   "aliases": {
+    "en": [
+     "moong",
+     "mung beans"
+    ],
+    "roman-ur": [
+     "daal moong",
+     "dal moong",
+     "moong daal",
+     "mong",
+     "moong"
+    ],
+    "ur": [
+     "دال مونگ",
+     "مونگ"
+    ]
+   }
+  },
+  {
+   "sku": "PUL-005",
+   "name": "White Chickpeas (Kabuli Chana)",
+   "name_urdu": "سفید چنے",
+   "category": "pulses",
+   "default_unit": "kg",
+   "aliases": {
+    "en": [
+     "white chickpeas",
+     "chickpeas",
+     "kabuli chana"
+    ],
+    "roman-ur": [
+     "safaid chane",
+     "safed chane",
+     "chole",
+     "kabuli chane",
+     "chanay"
+    ],
+    "ur": [
+     "سفید چنے",
+     "کابلی چنے"
+    ]
+   }
+  },
+  {
+   "sku": "OIL-001",
+   "name": "Cooking Oil 1L Pouch",
+   "name_urdu": "کوکنگ آئل",
+   "category": "oil",
+   "default_unit": "packet",
+   "aliases": {
+    "en": [
+     "cooking oil",
+     "oil"
+    ],
+    "roman-ur": [
+     "tail",
+     "tel",
+     "oil",
+     "cooking oil"
+    ],
+    "ur": [
+     "تیل",
+     "کوکنگ آئل",
+     "آئل"
+    ]
+   },
+   "peti": 12
+  },
+  {
+   "sku": "GHE-001",
+   "name": "Banaspati Ghee 1kg",
+   "name_urdu": "بناسپتی گھی",
+   "category": "ghee",
+   "default_unit": "packet",
+   "aliases": {
+    "en": [
+     "ghee",
+     "banaspati ghee",
+     "vegetable ghee"
+    ],
+    "roman-ur": [
+     "ghee",
+     "ghi",
+     "banaspati",
+     "bnaspati"
+    ],
+    "ur": [
+     "گھی",
+     "بناسپتی"
+    ]
+   },
+   "peti": 12
+  },
+  {
+   "sku": "SAL-001",
+   "name": "Salt 800g",
+   "name_urdu": "نمک",
+   "category": "spices",
+   "default_unit": "packet",
+   "aliases": {
+    "en": [
+     "salt",
+     "table salt"
+    ],
+    "roman-ur": [
+     "namak",
+     "nmak"
+    ],
+    "ur": [
+     "نمک"
+    ]
+   },
+   "peti": 24
+  },
+  {
+   "sku": "SPC-001",
+   "name": "Red Chilli Powder",
+   "name_urdu": "لال مرچ",
+   "category": "spices",
+   "default_unit": "kg",
+   "aliases": {
+    "en": [
+     "red chilli",
+     "red chilli powder",
+     "chilli powder",
+     "chilli"
+    ],
+    "roman-ur": [
+     "lal mirch",
+     "laal mirch",
+     "mirch",
+     "lal mirchi"
+    ],
+    "ur": [
+     "لال مرچ",
+     "مرچ"
+    ]
+   }
+  },
+  {
+   "sku": "SPC-002",
+   "name": "Turmeric (Haldi)",
+   "name_urdu": "ہلدی",
+   "category": "spices",
+   "default_unit": "kg",
+   "aliases": {
+    "en": [
+     "turmeric"
+    ],
+    "roman-ur": [
+     "haldi",
+     "haldee",
+     "hldi"
+    ],
+    "ur": [
+     "ہلدی"
+    ]
+   }
+  },
+  {
+   "sku": "SPC-003",
+   "name": "Garam Masala",
+   "name_urdu": "گرم مصالحہ",
+   "category": "spices",
+   "default_unit": "packet",
+   "aliases": {
+    "en": [
+     "garam masala",
+     "masala"
+    ],
+    "roman-ur": [
+     "garam masala",
+     "grm masala",
+     "masala"
+    ],
+    "ur": [
+     "گرم مصالحہ",
+     "مصالحہ"
+    ]
+   }
+  },
+  {
+   "sku": "TEA-001",
+   "name": "Black Tea (Patti) 950g",
+   "name_urdu": "چائے کی پتی",
+   "category": "tea",
+   "default_unit": "packet",
+   "aliases": {
+    "en": [
+     "tea",
+     "black tea",
+     "tea leaves"
+    ],
+    "roman-ur": [
+     "chai patti",
+     "chai ki patti",
+     "patti",
+     "pati",
+     "chai"
+    ],
+    "ur": [
+     "چائے کی پتی",
+     "پتی",
+     "چائے"
+    ]
+   },
+   "peti": 12
+  },
+  {
+   "sku": "MLK-001",
+   "name": "Packaged Milk 1L",
+   "name_urdu": "دودھ",
+   "category": "dairy",
+   "default_unit": "packet",
+   "aliases": {
+    "en": [
+     "milk",
+     "milk pack",
+     "uht milk"
+    ],
+    "roman-ur": [
+     "doodh",
+     "dudh",
+     "dood"
+    ],
+    "ur": [
+     "دودھ"
+    ]
+   },
+   "peti": 12
+  },
+  {
+   "sku": "EGG-001",
+   "name": "Eggs",
+   "name_urdu": "انڈے",
+   "category": "dairy",
+   "default_unit": "piece",
+   "aliases": {
+    "en": [
+     "eggs",
+     "egg"
+    ],
+    "roman-ur": [
+     "anday",
+     "ande",
+     "anda",
+     "anday",
+     "andey",
+     "andy"
+    ],
+    "ur": [
+     "انڈے",
+     "انڈا"
+    ]
+   }
+  },
+  {
+   "sku": "DET-001",
+   "name": "Washing Powder 1kg",
+   "name_urdu": "سرف",
+   "category": "detergent",
+   "default_unit": "packet",
+   "aliases": {
+    "en": [
+     "washing powder",
+     "detergent",
+     "surf excel",
+     "surf"
+    ],
+    "roman-ur": [
+     "surf",
+     "sarf",
+     "kapre dhone ka powder"
+    ],
+    "ur": [
+     "سرف",
+     "واشنگ پاؤڈر"
+    ]
+   },
+   "peti": 12
+  },
+  {
+   "sku": "SOP-001",
+   "name": "Bath Soap",
+   "name_urdu": "نہانے کا صابن",
+   "category": "soap",
+   "default_unit": "piece",
+   "aliases": {
+    "en": [
+     "bath soap",
+     "soap",
+     "beauty soap"
+    ],
+    "roman-ur": [
+     "sabun",
+     "saban",
+     "nahane ka sabun",
+     "nahanay wala sabun"
+    ],
+    "ur": [
+     "صابن",
+     "نہانے کا صابن"
+    ]
+   },
+   "peti": 72
+  },
+  {
+   "sku": "SOP-002",
+   "name": "Laundry Soap Bar",
+   "name_urdu": "کپڑے دھونے کا صابن",
+   "category": "soap",
+   "default_unit": "piece",
+   "aliases": {
+    "en": [
+     "laundry soap",
+     "washing soap",
+     "soap bar"
+    ],
+    "roman-ur": [
+     "kapre dhone ka sabun",
+     "kapray wala sabun",
+     "desi sabun",
+     "sabun"
+    ],
+    "ur": [
+     "کپڑے دھونے کا صابن",
+     "دیسی صابن"
+    ]
+   },
+   "peti": 48
+  },
+  {
+   "sku": "SOP-003",
+   "name": "Dishwash Bar",
+   "name_urdu": "برتن دھونے کا صابن",
+   "category": "soap",
+   "default_unit": "piece",
+   "aliases": {
+    "en": [
+     "dishwash bar",
+     "dishwash",
+     "dish soap"
+    ],
+    "roman-ur": [
+     "bartan dhone ka sabun",
+     "bartan wala sabun",
+     "dishwash"
+    ],
+    "ur": [
+     "برتن دھونے کا صابن"
+    ]
+   },
+   "peti": 48
+  },
+  {
+   "sku": "MAT-001",
+   "name": "Matchbox",
+   "name_urdu": "ماچس",
+   "category": "household",
+   "default_unit": "piece",
+   "aliases": {
+    "en": [
+     "matchbox",
+     "match box",
+     "matches"
+    ],
+    "roman-ur": [
+     "machis",
+     "maachis",
+     "machiss"
+    ],
+    "ur": [
+     "ماچس"
+    ]
+   }
+  },
+  {
+   "sku": "BIS-001",
+   "name": "Biscuits (Family Pack)",
+   "name_urdu": "بسکٹ",
+   "category": "snacks",
+   "default_unit": "packet",
+   "aliases": {
+    "en": [
+     "biscuits",
+     "biscuit",
+     "cookies"
+    ],
+    "roman-ur": [
+     "biskut",
+     "biscut",
+     "biskit"
+    ],
+    "ur": [
+     "بسکٹ"
+    ]
+   },
+   "peti": 24
+  },
+  {
+   "sku": "DRK-001",
+   "name": "Cold Drink 1.5L",
+   "name_urdu": "کولڈ ڈرنک",
+   "category": "drinks",
+   "default_unit": "bottle",
+   "aliases": {
+    "en": [
+     "cold drink",
+     "soft drink",
+     "coke",
+     "pepsi",
+     "soda"
+    ],
+    "roman-ur": [
+     "cold drink",
+     "botal",
+     "drink"
+    ],
+    "ur": [
+     "کولڈ ڈرنک",
+     "بوتل"
+    ]
+   },
+   "peti": 6
+  },
+  {
+   "sku": "WTR-001",
+   "name": "Mineral Water 1.5L",
+   "name_urdu": "منرل واٹر",
+   "category": "drinks",
+   "default_unit": "bottle",
+   "aliases": {
+    "en": [
+     "mineral water",
+     "water",
+     "water bottle"
+    ],
+    "roman-ur": [
+     "pani",
+     "paani",
+     "pani ki botal"
+    ],
+    "ur": [
+     "پانی",
+     "منرل واٹر"
+    ]
+   },
+   "peti": 6
+  },
+  {
+   "sku": "VER-001",
+   "name": "Vermicelli (Sewaiyan)",
+   "name_urdu": "سویاں",
+   "category": "snacks",
+   "default_unit": "packet",
+   "aliases": {
+    "en": [
+     "vermicelli"
+    ],
+    "roman-ur": [
+     "sewaiyan",
+     "seviyan",
+     "sawaiyan",
+     "sewiyan"
+    ],
+    "ur": [
+     "سویاں"
+    ]
+   },
+   "peti": 24
+  },
+  {
+   "sku": "GUR-001",
+   "name": "Jaggery (Gur)",
+   "name_urdu": "گڑ",
+   "category": "sweetener",
+   "default_unit": "kg",
+   "aliases": {
+    "en": [
+     "jaggery"
+    ],
+    "roman-ur": [
+     "gur",
+     "gurr",
+     "guR"
+    ],
+    "ur": [
+     "گڑ"
+    ]
+   }
+  },
+  {
+   "sku": "KET-001",
+   "name": "Tomato Ketchup 800g",
+   "name_urdu": "ٹماٹو کیچپ",
+   "category": "sauces",
+   "default_unit": "bottle",
+   "aliases": {
+    "en": [
+     "ketchup",
+     "tomato ketchup"
+    ],
+    "roman-ur": [
+     "ketchup",
+     "kechup",
+     "chatni"
+    ],
+    "ur": [
+     "کیچپ"
+    ]
+   },
+   "peti": 12
+  }
+ ]
+}
