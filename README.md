@@ -5,19 +5,15 @@ checked order and download it as a receipt picture (PNG).
 
 ![Sample receipt](docs/images/sample-receipt.png)
 
-**What works today:** orders as **typed text, a voice note, or a photo of a handwritten list**,
-in English, Roman Urdu or Urdu script → you check the text → editable draft → you fix and
-confirm → receipt PNG. All AI runs **on your own laptop** (no cloud API).
+**What works today:** typed text in English, Roman Urdu or Urdu script → editable draft →
+you fix and confirm → receipt PNG. **Coming next:** voice notes, then order photos.
 
 ---
 
 ## How it works (the big picture)
 
 ```
-Voice note ──► Whisper (speech → text) ─┐
-Photo      ──► OCR (picture → text) ────┼─► you check/fix the text ─┐
-                                        │                           │
-You type the order  ────────────────────┴───────────────────────────┴─►  FastAPI backend  ──►  Parser finds quantity + unit + product words
+You type the order  ──►  FastAPI backend  ──►  Parser finds quantity + unit + product words
                                          ──►  Matcher finds the catalogue product ("cheeni" = Sugar)
                                          ──►  Unit rules convert (2 tura of sugar = 100 kg)
                                          ──►  Draft saved in PostgreSQL, with warnings
@@ -27,8 +23,6 @@ React screen  ◄──  you check, edit, add, remove lines  ──►  Confirm 
 - The AI only **suggests**. Nothing is final until you press **Confirm order**.
 - What you typed is always kept. "2 ture" stays next to "= 100 kg".
 - If the system is not sure ("sabun" could be bath soap or laundry soap), it asks you to choose.
-- Voice and photo orders first show the machine's text next to the audio/photo so you can fix it.
-  Handwriting is hard (see [docs/evaluation.md](docs/evaluation.md)), so this check matters.
 
 ---
 
@@ -56,7 +50,7 @@ python -m venv .venv
 pip install -r requirements-dev.txt
 copy .env.example .env              # then open .env and put your postgres password in DATABASE_URL
 alembic upgrade head                # creates the tables
-python -m app.seed.load             # loads the demo catalogue (36 products) and unit rules
+python -m app.seed.load             # loads the demo catalogue (31 products) and unit rules
 uvicorn app.main:app --reload       # API runs at http://127.0.0.1:8000
 ```
 
@@ -65,15 +59,6 @@ Interactive API docs: http://127.0.0.1:8000/docs
 
 > If PowerShell blocks `Activate.ps1`, run once:
 > `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`
-
-**Updating from an older version?** Run `pip install -r requirements-dev.txt` and
-`alembic upgrade head` again (new tables for voice/photo uploads). The API re-syncs the
-catalogue from `app/data/` every time it starts.
-
-**First voice order:** the speech model (Whisper small, ~480 MB) downloads once, so the first
-voice upload takes a few minutes and needs internet. After that it works offline and takes a
-few seconds per voice note. Photo models come inside the pip package. Uploaded files are saved
-in `backend/storage/uploads/` (never committed).
 
 ### 3. Frontend (website)
 
@@ -92,12 +77,9 @@ Keep both windows open while you use the app.
 ## Running the tests
 
 ```powershell
-cd backend;  pytest          # parser, units, matching, OCR spelling repair, upload + API flow
+cd backend;  pytest          # 34 tests: parser, units, matching, API flow
 cd frontend; npm test        # receipt, editor and helper tests
 ```
-
-Tests use fake speech/OCR engines, so they are fast and need no model downloads.
-To measure the real models on test voices and photos, see [docs/evaluation.md](docs/evaluation.md).
 
 Backend tests use a temporary in-memory database, so they don't touch your real data.
 To run them against PostgreSQL, create a `smartorder_test` database and set
@@ -112,10 +94,10 @@ To run them against PostgreSQL, create a `smartorder_test` database and set
 | Products, Urdu names, nicknames, peti size | `backend/app/data/catalogue.json` |
 | Unit spellings and conversions (tura, bori, darjan...) | `backend/app/data/units.json` |
 
-After editing, restart the API (or run `python -m app.seed.load`). Current rules:
+After editing, run `python -m app.seed.load` again. Current rules:
 
-- **tura** = 50 kg for every product
-- **bori** = 50 kg for every product ("bags" counts as bori)
+- **tura** = 50 kg, only for **sugar and rice** (other products keep "tura" as written, with a note)
+- **bori** = 50 kg for every product
 - **darjan** = 12 pieces
 - **peti** = different per product (e.g. cooking oil peti = 12 pouches)
 - also: pao = 250 g, gram → kg, ml → litre
@@ -128,10 +110,6 @@ After editing, restart the API (or run `python -m app.seed.load`). Current rules
 | --- | --- | --- |
 | GET | `/api/v1/health`, `/api/v1/ready` | Is the API / database up? |
 | POST | `/api/v1/order-requests` | Send order text, get a draft back |
-| POST | `/api/v1/order-requests/upload` | Upload a voice note or photo (form: `input_type`, `file`, `language_hint`); returns the machine text to check |
-| GET | `/api/v1/order-requests/{id}/transcript` | The text to check, plus raw OCR/speech text |
-| POST | `/api/v1/order-requests/{id}/process` | Send the checked text (`{"text": ...}`), get a draft back |
-| GET | `/api/v1/order-requests/{id}/asset` | The uploaded photo / audio |
 | GET | `/api/v1/order-requests` | Recent orders |
 | GET | `/api/v1/drafts/{id}` | Read a draft |
 | PATCH | `/api/v1/drafts/{id}` | Save your edits (full list of lines) |
@@ -148,8 +126,8 @@ Errors always look like `{"error": {"code", "message", "details", "request_id"}}
 ```
 backend/    FastAPI app, database models, parser, matcher, tests
 frontend/   React app (input → review → receipt)
-docs/       blueprint, decisions, evaluation results, OCR fine-tuning guide
-datasets/   evaluation cases + synthetic test voices (private photos go in datasets/raw/, ignored)
+docs/       blueprint, decisions (docs/decisions), screenshots
+datasets/   evaluation samples (never commit private voice notes or photos)
 CLAUDE.md   instructions for Claude Code working on this repo
 ```
 
@@ -158,7 +136,4 @@ CLAUDE.md   instructions for Claude Code working on this repo
 - The parser is rule-based. Very chatty messages may need manual fixes on the review screen.
 - Prices are optional and typed by you; SmartOrder is not the source of truth for prices.
 - MaalHub is not connected yet (status shows "not connected").
-- Handwritten **Urdu script** photos are not read well yet (0 of 5 lines on our test photo).
-  The plan is to fine-tune the handwriting model on your own labelled photos:
-  [docs/ocr-fine-tuning.md](docs/ocr-fine-tuning.md).
-- Spoken corrections ("do kilo... nahi, teen kilo") are not understood: fix them on the check screen.
+- Voice and photo input are not built yet.

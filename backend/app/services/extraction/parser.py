@@ -40,18 +40,11 @@ FILLER = {
     "chahiye", "chahie", "chaiye", "chaye", "chahye", "chaheye", "chaahiye", "chahiyen",
     "bhej", "bhejo", "bhejdo", "bhejden", "bhejain", "bhijwa", "dena", "dedo", "de",
     "dein", "den", "do", "please", "plz", "pls", "kindly", "send", "need", "want", "i",
-    "we", "me", "send", "mujhe", "humein", "hamein", "ka", "ki", "ke", "wala", "wali", "walay",
+    "we", "me", "mujhe", "humein", "hamein", "ka", "ki", "ke", "wala", "wali", "walay",
     "wale", "of", "the", "a", "an", "bhai", "sir", "jee", "ji", "order", "total", "sirf",
-    "bas", "aur", "and", "or", "x", "×", "qty", "quantity", "waly", "waley", "walay", "waali",
-    "wali", "aaj", "aj", "saman", "samaan", "list", "date", "tarikh", "rozana",
+    "bas", "aur", "and", "or", "x", "×", "qty", "quantity",
     "چاہیے", "چاہئے", "بھیج", "دیں", "دو-", "بھائی", "جی", "کا", "کی", "کے", "والا", "والی",
-    "والے", "آج", "سامان", "تاریخ", "لسٹ",
 }
-
-# Words for money. "20 rupees waly" describes a pack size/price, it is not a quantity.
-CURRENCY = {"rupees", "rupee", "rupay", "rupaye", "rupy", "rupees.", "rs", "rs.", "pkr",
-            "روپے", "روپیہ", "روپ", "روپئے", "رپے", "رپئے", "روپیے", "rupaey", "rupy"}
-_GLUED_CURRENCY = re.compile(r"^(?:rs\.?)(\d+)$|^(\d+)(?:rs|/-)$")
 
 
 @dataclass
@@ -62,14 +55,13 @@ class ParsedLine:
     quantity_raw: str | None = None
     unit: str | None = None
     unit_raw: str | None = None
-    variant: str | None = None  # e.g. "Rs 20 pack"
     notes: list[str] = field(default_factory=list)
 
 
 @dataclass
 class _Token:
     text: str
-    kind: str  # number | unit | word | price
+    kind: str  # number | unit | word
     value: float | None = None
     unit: str | None = None
 
@@ -90,27 +82,6 @@ def _tokenize(segment: str, units: UnitRegistry) -> list[_Token]:
     i = 0
     while i < len(words):
         word = words[i]
-
-        # Prices: "20 rupees", "rs 20", "rs20", "20/-"
-        glued_price = _GLUED_CURRENCY.match(word)
-        if glued_price:
-            tokens.append(_Token(f"Rs {glued_price.group(1) or glued_price.group(2)}", "price"))
-            i += 1
-            continue
-        if word in CURRENCY and i + 1 < len(words) and re.fullmatch(r"\d+(?:\.\d+)?", words[i + 1]):
-            tokens.append(_Token(f"Rs {words[i + 1]}", "price"))
-            i += 2
-            continue
-        if (
-            i + 1 < len(words)
-            and words[i + 1] in CURRENCY
-            and (re.fullmatch(r"\d+(?:\.\d+)?", word) or parse_number(word) is not None)
-        ):
-            value = parse_number(word)
-            shown = word if re.fullmatch(r"\d+(?:\.\d+)?", word) else f"{value:g}"
-            tokens.append(_Token(f"Rs {shown}", "price"))
-            i += 2
-            continue
 
         # Mixed fractions like "1 1/2"
         if i + 1 < len(words) and re.fullmatch(r"\d+", word) and re.fullmatch(r"\d+/\d+", words[i + 1]):
@@ -133,14 +104,7 @@ def _tokenize(segment: str, units: UnitRegistry) -> list[_Token]:
             continue
 
         number = parse_number(word)
-        code = units.lookup_fuzzy(word)
-        # Speech-to-text writes "two" as "to"/"too": "to dozen eggs". Only before a unit.
-        if word in ("to", "too") and i + 1 < len(words) and units.lookup(words[i + 1]):
-            number = 2.0
-        # A misspelt Urdu number ('پاچ' for 'پانچ') is accepted only right before a unit,
-        # so a product like 'بیسن' (besan) is never mistaken for 'بیس' (20).
-        if number is None and code is None and i + 1 < len(words) and units.lookup_fuzzy(words[i + 1]):
-            number = parse_number(word, fuzzy=True)
+        code = units.lookup(word)
         if number is not None and word in AMBIGUOUS_NUMBER_WORDS:
             # Only a number if the next word is a unit or a product word, and
             # the previous token is not already a number.
@@ -193,7 +157,7 @@ def _split_multiple(tokens: list[_Token]) -> list[list[_Token]]:
                 current = []
             i += 1
         if current:
-            if groups and not any(x.kind in ("word", "number") for x in current):
+            if groups and not any(x.kind == "word" for x in current):
                 groups[-1].extend(current)
             else:
                 groups.append(current)
@@ -205,11 +169,8 @@ def _build_line(tokens: list[_Token]) -> ParsedLine | None:
     numbers = [t for t in tokens if t.kind == "number"]
     unit_tokens = [t for t in tokens if t.kind == "unit"]
     words = [t.text for t in tokens if t.kind == "word" and t.text not in FILLER]
-    prices = [t.text for t in tokens if t.kind == "price"]
 
     line = ParsedLine(raw_phrase=raw, product_phrase=" ".join(words))
-    if prices:
-        line.variant = f"{prices[0]} pack"
     if numbers:
         line.quantity = numbers[0].value
         line.quantity_raw = numbers[0].text
@@ -224,37 +185,13 @@ def _build_line(tokens: list[_Token]) -> ParsedLine | None:
     return line
 
 
-def _join_wrapped(lines: list[ParsedLine]) -> list[ParsedLine]:
-    """'do carton' + 'biscuits' -> one line. Happens when handwriting wraps onto the
-    next line, or a speaker pauses between the quantity and the product."""
-    out: list[ParsedLine] = []
-    for line in lines:
-        prev = out[-1] if out else None
-        if (
-            prev is not None
-            and not prev.product_phrase
-            and prev.quantity is not None
-            and line.quantity is None
-            and line.product_phrase
-        ):
-            prev.product_phrase = line.product_phrase
-            prev.raw_phrase = f"{prev.raw_phrase} {line.raw_phrase}"
-            prev.variant = prev.variant or line.variant
-            continue
-        out.append(line)
-    return out
-
-
 def parse_order_text(text: str, units: UnitRegistry | None = None) -> list[ParsedLine]:
     units = units or get_unit_registry()
     lines: list[ParsedLine] = []
     for segment in split_segments(text):
         tokens = _tokenize(segment, units)
-        # "Please send 10 kg rice": leading filler words don't make it a product-first line.
-        while tokens and tokens[0].kind == "word" and tokens[0].text in FILLER:
-            tokens = tokens[1:]
         for group in _split_multiple(tokens):
             line = _build_line(group)
             if line:
                 lines.append(line)
-    return _join_wrapped(lines)
+    return lines

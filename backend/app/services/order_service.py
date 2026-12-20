@@ -103,28 +103,13 @@ def create_text_request(
     )
     db.add(request)
     db.flush()
-    draft = build_draft(db, settings, request, text)
-    return request, draft
 
-
-def build_draft(db: Session, settings: Settings, request: OrderRequest, text: str) -> OrderDraft:
-    """Parse text into draft lines for this request (typed text or an approved transcript)."""
     units = get_unit_registry()
     rules = load_rules(db)
     matcher = _matcher(load_entries(db), settings)
-    lines = []
-    ignored = []
-    for parsed in parse_order_text(text, units):
-        line = line_from_parsed(parsed, matcher, units, rules)
-        # A line with no quantity that looks like no product at all is probably a
-        # heading or a scribble ("Date", "aaj ka saman"). Skip it, but show it to the user.
-        if parsed.quantity is None and not line.candidates:
-            ignored.append(parsed.raw_phrase)
-            continue
-        lines.append(line)
+    lines = [line_from_parsed(p, matcher, units, rules) for p in parse_order_text(text, units)]
 
-    draft = OrderDraft(request_id=request.id, order_number=_new_order_number(), version=1,
-                       status="draft", ignored_phrases=ignored or None)
+    draft = OrderDraft(request_id=request.id, order_number=_new_order_number(), version=1, status="draft")
     draft.items = [_item_from_line(line, pos) for pos, line in enumerate(lines)]
     db.add(draft)
     request.status = "review_required"
@@ -132,7 +117,7 @@ def build_draft(db: Session, settings: Settings, request: OrderRequest, text: st
     db.add(ReviewEvent(draft_id=draft.id, actor_id="smartorder-ai", action="ai_draft_created",
                        before_json=None, after_json=_snapshot(draft)))
     db.commit()
-    return draft
+    return request, draft
 
 
 # ---------------------------------------------------------------- read
@@ -362,8 +347,6 @@ def draft_to_dict(draft: OrderDraft, attempt: IntegrationAttempt | None) -> dict
         "id": draft.id, "request_id": draft.request_id, "order_number": draft.order_number,
         "version": draft.version, "status": draft.status, "customer_name": draft.customer_name,
         "note": draft.note, "source_text": draft.request.raw_text if draft.request else None,
-        "input_type": draft.request.input_type if draft.request else "text",
-        "ignored_phrases": draft.ignored_phrases or [],
         "items": items,
         "can_confirm": draft.status == "draft" and bool(items) and blocking == 0,
         "blocking_issue_count": blocking,
@@ -383,5 +366,4 @@ def request_to_dict(request: OrderRequest) -> dict:
         "order_number": draft.order_number if draft else None,
         "item_count": len(draft.items) if draft else 0,
         "customer_name": draft.customer_name if draft else None,
-        "error_code": request.error_code,
     }

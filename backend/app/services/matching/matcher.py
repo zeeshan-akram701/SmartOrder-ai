@@ -16,7 +16,7 @@ from dataclasses import dataclass, field
 
 from rapidfuzz import fuzz
 
-from app.services.extraction.normalizer import has_urdu, normalize_phrase, urdu_key
+from app.services.extraction.normalizer import normalize_phrase
 
 
 @dataclass(frozen=True)
@@ -56,11 +56,6 @@ def _score(phrase: str, alias: str) -> tuple[float, str]:
     if p_tokens and p_tokens <= a_tokens:
         return 88.0, f"part of '{alias}'"
     similarity = max(fuzz.ratio(phrase, alias), fuzz.token_sort_ratio(phrase, alias))
-    if has_urdu(phrase) and has_urdu(alias):
-        pk, ak = urdu_key(phrase), urdu_key(alias)
-        if pk == ak:
-            return 95.0, f"sounds like '{alias}'"
-        similarity = max(similarity, fuzz.ratio(pk, ak) - 3)  # small penalty: key match is looser
     return round(similarity, 1), f"similar to '{alias}'"
 
 

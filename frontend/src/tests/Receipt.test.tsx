@@ -5,7 +5,7 @@ import type { Draft } from '../types/api'
 
 const draft: Draft = {
   id: 'd1', request_id: 'r1', order_number: 'SO-261220-ABC123', version: 2, status: 'confirmed',
-  customer_name: 'Bismillah Store', note: null, source_text: '2 ture cheeni', input_type: 'text', ignored_phrases: [],
+  customer_name: 'Bismillah Store', note: null, source_text: '2 ture cheeni',
   can_confirm: false, blocking_issue_count: 0, total_amount: 14000,
   created_at: '2026-12-20T10:00:00Z', updated_at: '2026-12-20T10:00:00Z', confirmed_at: '2026-12-20T10:05:00Z',
   integration: { target: 'maalhub', status: 'not_configured', message: null },

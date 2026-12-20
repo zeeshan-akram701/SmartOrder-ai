@@ -100,6 +100,5 @@ def line_from_parsed(
         quantity_original=parsed.quantity,
         unit_original=unit,
         unit_raw=parsed.unit_raw,
-        note=parsed.variant,
     )
     return apply_rules(line, product, units, rules, extra)

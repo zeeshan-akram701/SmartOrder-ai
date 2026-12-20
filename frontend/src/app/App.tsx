@@ -1,7 +1,6 @@
 import { OrderInputPage } from '../features/order-input/OrderInputPage'
 import { DraftEditorPage } from '../features/order-confirmation/DraftEditorPage'
 import { ReceiptPage } from '../features/receipt/ReceiptPage'
-import { TranscriptCheckPage } from '../features/transcript-check/TranscriptCheckPage'
 import { navigate, useHashRoute } from './useHashRoute'
 
 export default function App() {
@@ -31,7 +30,6 @@ export default function App() {
         {route.name === 'home' && <OrderInputPage />}
         {route.name === 'review' && <DraftEditorPage key={route.draftId} draftId={route.draftId} />}
         {route.name === 'receipt' && <ReceiptPage key={route.draftId} draftId={route.draftId} />}
-        {route.name === 'check' && <TranscriptCheckPage key={route.requestId} requestId={route.requestId} />}
       </main>
     </div>
   )

@@ -116,7 +116,7 @@ export function DraftEditorPage({ draftId }: { draftId: string }) {
             className="flex w-full items-center justify-between px-4 py-2.5 text-left text-sm font-medium text-stone-600"
             aria-expanded={showSource}
           >
-            {draft.input_type === 'voice' ? 'Checked voice-note text' : draft.input_type === 'image' ? 'Checked photo text' : 'Original message'}
+            Original message
             <span aria-hidden>{showSource ? '−' : '+'}</span>
           </button>
           {showSource && (
@@ -149,15 +149,6 @@ export function DraftEditorPage({ draftId }: { draftId: string }) {
           />
         </label>
       </div>
-
-      {draft.ignored_phrases.length > 0 && (
-        <p className="text-sm text-stone-500">
-          Skipped because they don't look like order items:{' '}
-          {draft.ignored_phrases.map((p) => (
-            <q key={p} dir="auto" className="mr-2 text-stone-700">{p}</q>
-          ))}
-        </p>
-      )}
 
       {items.length === 0 && (
         <p className="rounded-xl border border-dashed border-stone-300 bg-white p-6 text-center text-sm text-stone-500">

@@ -75,8 +75,6 @@ class DraftOut(BaseModel):
     customer_name: str | None
     note: str | None
     source_text: str | None
-    input_type: str = "text"
-    ignored_phrases: list[str] = []
     items: list[DraftItemOut]
     can_confirm: bool
     blocking_issue_count: int
@@ -108,30 +106,6 @@ class OrderRequestOut(BaseModel):
     order_number: str | None = None
     item_count: int = 0
     customer_name: str | None = None
-    error_code: str | None = None
-
-
-class TranscriptOut(BaseModel):
-    id: uuid.UUID
-    source_type: str  # speech | ocr
-    raw_text: str  # exactly what the model produced
-    suggested_text: str  # after automatic clean-up; the user edits this
-    provider: str
-    model: str | None
-    language: str | None
-    confidence: float | None
-    duration_seconds: float | None
-    created_at: datetime
-
-
-class IntakeOut(BaseModel):
-    request: OrderRequestOut
-    transcript: TranscriptOut | None
-    draft_id: uuid.UUID | None = None
-
-
-class TranscriptConfirm(BaseModel):
-    text: str = Field(min_length=1, max_length=4000, description="The text the user checked and approved.")
 
 
 class OrderRequestWithDraft(BaseModel):

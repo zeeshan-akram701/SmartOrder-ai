@@ -242,20 +242,14 @@
     "en": [
      "white chickpeas",
      "chickpeas",
-     "kabuli chana",
-     "white chana"
+     "kabuli chana"
     ],
     "roman-ur": [
      "safaid chane",
      "safed chane",
      "chole",
      "kabuli chane",
-     "chanay",
-     "white chaany",
-     "white chane",
-     "safaid chaany",
-     "chitty chaany",
-     "safed chaney"
+     "chanay"
     ],
     "ur": [
      "سفید چنے",
@@ -393,9 +387,7 @@
     "roman-ur": [
      "garam masala",
      "grm masala",
-     "masala",
-     "garam masalah",
-     "garm masala"
+     "masala"
     ],
     "ur": [
      "گرم مصالحہ",
@@ -420,10 +412,7 @@
      "chai ki patti",
      "patti",
      "pati",
-     "chai",
-     "chai ki pati",
-     "tea packet",
-     "chai packet"
+     "chai"
     ],
     "ur": [
      "چائے کی پتی",
@@ -611,8 +600,7 @@
     "en": [
      "biscuits",
      "biscuit",
-     "cookies",
-     "biscuits box"
+     "cookies"
     ],
     "roman-ur": [
      "biskut",
@@ -738,124 +726,6 @@
     ]
    },
    "peti": 12
-  },
-  {
-   "sku": "PUL-006",
-   "name": "Black Chickpeas (Kala Chana)",
-   "name_urdu": "کالے چنے",
-   "category": "pulses",
-   "default_unit": "kg",
-   "aliases": {
-    "en": [
-     "black chickpeas",
-     "black chana",
-     "kala chana"
-    ],
-    "roman-ur": [
-     "kaly chaany",
-     "kaly chany",
-     "kaley chane",
-     "kalay chanay",
-     "kale chane",
-     "kala chana",
-     "kaly chane"
-    ],
-    "ur": [
-     "کالے چنے",
-     "کالا چنا"
-    ]
-   }
-  },
-  {
-   "sku": "OIL-002",
-   "name": "Kausar Cooking Oil",
-   "name_urdu": "کوثر آئل",
-   "category": "oil",
-   "default_unit": "packet",
-   "aliases": {
-    "en": [
-     "kausar oil",
-     "kausar cooking oil"
-    ],
-    "roman-ur": [
-     "kausar oil",
-     "kosar oil",
-     "kausar tail",
-     "kousar oil"
-    ],
-    "ur": [
-     "کوثر آئل",
-     "کوثر تیل"
-    ]
-   },
-   "peti": 12
-  },
-  {
-   "sku": "GHE-002",
-   "name": "Kausar Banaspati Ghee",
-   "name_urdu": "کوثر گھی",
-   "category": "ghee",
-   "default_unit": "packet",
-   "aliases": {
-    "en": [
-     "kausar ghee"
-    ],
-    "roman-ur": [
-     "kausar ghee",
-     "kosar ghee",
-     "kousar ghee",
-     "kausar ghi"
-    ],
-    "ur": [
-     "کوثر گھی"
-    ]
-   },
-   "peti": 12
-  },
-  {
-   "sku": "BIS-002",
-   "name": "Super Biscuit",
-   "name_urdu": "سپر بسکٹ",
-   "category": "snacks",
-   "default_unit": "packet",
-   "aliases": {
-    "en": [
-     "super biscuit",
-     "super biscuits"
-    ],
-    "roman-ur": [
-     "super biskut",
-     "supar biscuit"
-    ],
-    "ur": [
-     "سپر بسکٹ"
-    ]
-   },
-   "peti": 24
-  },
-  {
-   "sku": "CAK-001",
-   "name": "Super Cake (Rs 20 pack)",
-   "name_urdu": "سپر کیک",
-   "category": "snacks",
-   "default_unit": "packet",
-   "aliases": {
-    "en": [
-     "super cake",
-     "cake"
-    ],
-    "roman-ur": [
-     "super cake",
-     "supar cake",
-     "super kek",
-     "cake"
-    ],
-    "ur": [
-     "سپر کیک",
-     "کیک"
-    ]
-   },
-   "peti": 24
   }
  ]
 }
