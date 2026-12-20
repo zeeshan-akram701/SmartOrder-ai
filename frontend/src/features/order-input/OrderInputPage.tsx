@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { navigate } from '../../app/useHashRoute'
 import { ErrorBanner } from '../../components/ErrorBanner'
 import { api } from '../../services/api'
+import { PhotoInput, VoiceInput } from './MediaInput'
 import { RecentOrders } from './RecentOrders'
 
 const EXAMPLES = [
@@ -38,8 +39,8 @@ export function OrderInputPage() {
       <section className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm sm:p-6">
         <h1 className="text-2xl font-semibold text-stone-900">New order</h1>
         <p className="mt-1 text-sm text-stone-500">
-          Type the order the way the shopkeeper said it. Urdu, English or Roman Urdu all work. You
-          will check every line before anything is final.
+          Type it, say it, or snap a photo. Urdu, English or Roman Urdu all work. You will check
+          every line before anything is final.
         </p>
 
         <div role="tablist" aria-label="Input type" className="mt-5 inline-flex rounded-xl bg-stone-100 p-1 text-sm">
@@ -60,7 +61,6 @@ export function OrderInputPage() {
               }`}
             >
               {label}
-              {key !== 'text' && <span className="ml-1.5 text-[10px] uppercase text-stone-400">soon</span>}
             </button>
           ))}
         </div>
@@ -107,11 +107,10 @@ export function OrderInputPage() {
             </div>
             {error ? <div className="mt-4"><ErrorBanner error={error} /></div> : null}
           </div>
+        ) : mode === 'voice' ? (
+          <VoiceInput />
         ) : (
-          <div className="mt-4 rounded-xl border border-dashed border-stone-300 bg-stone-50 p-8 text-center text-sm text-stone-500">
-            {mode === 'voice' ? 'Voice notes' : 'Order photos'} are coming in the next step of the
-            project. For now, type the order in the Text tab.
-          </div>
+          <PhotoInput />
         )}
       </section>
 

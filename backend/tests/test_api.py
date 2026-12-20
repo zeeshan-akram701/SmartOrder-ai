@@ -115,3 +115,9 @@ def test_recent_requests_listed(client):
     rows = client.get("/api/v1/order-requests").json()
     assert rows[0]["item_count"] == 1
     assert rows[0]["order_number"].startswith("SO-")
+
+
+def test_tura_is_50_kg_for_every_product(client):
+    items = create(client, "5 tura atta, 3 tura kaly chaany")["draft"]["items"]
+    assert [(i["product"]["sku"], i["quantity_normalized"], i["unit_normalized"]) for i in items] == [
+        ("FLR-001", 250, "kg"), ("PUL-006", 150, "kg")]

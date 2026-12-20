@@ -62,6 +62,8 @@ export interface Draft {
   customer_name: string | null
   note: string | null
   source_text: string | null
+  input_type: InputType
+  ignored_phrases: string[]
   items: DraftItem[]
   can_confirm: boolean
   blocking_issue_count: number
@@ -74,7 +76,7 @@ export interface Draft {
 
 export interface OrderRequest {
   id: string
-  input_type: string
+  input_type: InputType
   status: string
   raw_text: string | null
   created_at: string
@@ -82,6 +84,28 @@ export interface OrderRequest {
   order_number: string | null
   item_count: number
   customer_name: string | null
+  error_code: string | null
+}
+
+export type InputType = 'text' | 'voice' | 'image'
+
+export interface Transcript {
+  id: string
+  source_type: 'speech' | 'ocr'
+  raw_text: string
+  suggested_text: string
+  provider: string
+  model: string | null
+  language: string | null
+  confidence: number | null
+  duration_seconds: number | null
+  created_at: string
+}
+
+export interface IntakeResult {
+  request: OrderRequest
+  transcript: Transcript | null
+  draft_id: string | null
 }
 
 export interface DraftItemInput {

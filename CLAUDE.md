@@ -16,7 +16,8 @@ optional handoff to MaalHub. The user can download a confirmed order as a PNG re
 - Backend: Python 3.11+ + FastAPI
 - Database: PostgreSQL 16, SQLAlchemy 2 + Alembic
 - Text matching: rule-based parser + RapidFuzz (no heavy model)
-- Later: Faster-Whisper (small, CPU) for voice; OCR (Tesseract/PaddleOCR, benchmark first)
+- Voice: Faster-Whisper small, int8, CPU. Photos: RapidOCR (default) or TrOCR small int8 ONNX
+  (fine-tunable, see docs/ocr-fine-tuning.md). ALL models run locally: no cloud AI APIs (owner rule).
 - Tests: Pytest + HTTPX (backend), Vitest + React Testing Library (frontend)
 
 ## Non-negotiable rules
@@ -38,7 +39,8 @@ optional handoff to MaalHub. The user can download a confirmed order as a PNG re
 - No login yet: one demo user (`DEMO_USER_ID`).
 - MaalHub does not exist yet. Integration adapter returns `not_configured`.
 - No real catalogue: `backend/app/data/catalogue.json` is a demo list of ~30 kiryana items.
-- Units: tura = 50 kg (scoped to sugar and rice), bori = 50 kg (all products),
+- No cloud or online AI APIs. This is the owner's deep-learning project: everything runs locally.
+- Units: tura = 50 kg (all products), bori = 50 kg (all products, "bags" = bori),
   darjan = 12 pieces, peti = per product (set in catalogue.json). See `backend/app/data/units.json`.
 
 ## Layout
@@ -55,13 +57,17 @@ backend/app/
     matching/        catalogue matcher (alias + fuzzy)
     units/           unit spellings + conversion rules
     drafts/          line building, warnings (blocking vs info)
+    speech/          Faster-Whisper provider (voice -> text)
+    ocr/             RapidOCR + TrOCR providers, image cleanup, OCR spelling repair
+    intake_service.py upload -> transcript_review -> process (checked text -> draft)
     integration/     MaalHub adapter (not_configured for now)
     order_service.py create / edit / confirm use cases
   data/              catalogue.json, units.json (editable business data)
-  seed/load.py       loads data/ into the DB (python -m app.seed.load)
+  seed/load.py       loads data/ into the DB (python -m app.seed.load; also on API start)
+backend/scripts/     evaluate.py (accuracy), make_line_crops.py + finetune_trocr.py (OCR training)
 backend/migrations/  Alembic
 frontend/src/
-  features/order-input, order-confirmation, receipt
+  features/order-input (text/voice/photo), transcript-check, order-confirmation, receipt
   services/api.ts    typed API client
 ```
 
@@ -80,4 +86,7 @@ flow, files, how to test). Update this file and README when architecture changes
 
 - Done: Phases 0–4 (setup, backend foundation, text slice, catalogue + unit rules, React
   review/confirm flow, PNG receipt).
-- Next: Phase 5 voice (Faster-Whisper small on CPU), Phase 6 image/OCR.
+- Done: Phase 5 voice and Phase 6 photo/OCR, with an editable transcript step before the
+  draft (docs/decisions/0005). Accuracy in docs/evaluation.md.
+- Next: collect and label the owner's handwriting photos, fine-tune TrOCR
+  (docs/ocr-fine-tuning.md), test with real voice notes.

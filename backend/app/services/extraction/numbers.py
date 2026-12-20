@@ -36,7 +36,31 @@ GLUED = re.compile(r"^(\d+(?:\.\d+)?)([^\d\s./].*)$")
 TIMES = re.compile(r"^[x×*](\d+(?:\.\d+)?)$")
 
 
-def parse_number(token: str) -> float | None:
+_URDU_NUMBER_KEYS: dict[str, float] | None = None
+
+
+def _urdu_number(token: str, fuzzy: bool = False) -> float | None:
+    """'ٹین' -> 3, 'دھائی' -> 2.5: Urdu number words compared by sound."""
+    global _URDU_NUMBER_KEYS
+    from app.services.extraction.normalizer import has_urdu, urdu_key
+
+    if not has_urdu(token):
+        return None
+    if _URDU_NUMBER_KEYS is None:
+        _URDU_NUMBER_KEYS = {urdu_key(w): v for w, v in NUMBER_WORDS.items() if has_urdu(w)}
+    key = urdu_key(token)
+    if key in _URDU_NUMBER_KEYS:
+        return _URDU_NUMBER_KEYS[key]
+    if fuzzy and len(key) >= 3:  # 'پاچ' ~ 'پانچ', 'دیر' ~ 'ڈیڑھ' (only when a unit follows)
+        from rapidfuzz import fuzz, process
+
+        hit = process.extractOne(key, list(_URDU_NUMBER_KEYS), scorer=fuzz.ratio, score_cutoff=85)
+        if hit:
+            return _URDU_NUMBER_KEYS[hit[0]]
+    return None
+
+
+def parse_number(token: str, fuzzy: bool = False) -> float | None:
     """'2' -> 2, '1.5' -> 1.5, '1/2' -> 0.5, 'do' -> 2, 'پانچ' -> 5, 'cheeni' -> None."""
     token = token.strip().lower()
     if not token:
@@ -51,4 +75,5 @@ def parse_number(token: str) -> float | None:
     m = TIMES.match(token)
     if m:
         return float(m.group(1))
-    return NUMBER_WORDS.get(token)
+    value = NUMBER_WORDS.get(token)
+    return value if value is not None else _urdu_number(token, fuzzy)

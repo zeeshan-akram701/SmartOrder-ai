@@ -1,0 +1,18 @@
+{
+  "_comment": "Ground truth for the owner's handwritten order photos. The photos themselves are private and NOT committed: put them in datasets/raw/images/ named <id>.jpg. 'expect' = [sku, quantity, unit].",
+  "cases": [
+    {"id": "img01_english", "script": "English, blue pen, ruled paper",
+     "text": "3 carton oil\n2 bags sugar\n5 packet chai\n4 box biscuits",
+     "expect": [["OIL-001", 3, "carton"], ["SUG-001", 2, "bori"], ["TEA-001", 5, "packet"], ["BIS-001", 4, "box"]]},
+    {"id": "img02_urdu", "script": "Urdu script, bullets, Urdu-Indic digits",
+     "text": "آج کا سامان\nآئل ٦ کارٹن\nچینی 2 بوریاں\nآٹا 20 کلو\nچاول ١٠ کلو\nدال 5 کلو",
+     "expect": [["OIL-001", 6, "carton"], ["SUG-001", 2, "bori"], ["FLR-001", 20, "kg"], ["RIC-001", 10, "kg"], ["PUL-001", 5, "kg"]],
+     "notes": "'chawal' and 'daal' are ambiguous on purpose (several rice/daal products); the expected SKU is the first candidate a user would pick."},
+    {"id": "img03_roman", "script": "Roman Urdu list, 10 lines",
+     "text": "2 kilo cheeni\n5 Tura atta\n3 Tura kaly chaany\n2 Tura white chaany\n1 bori daal\n2 darjan patti\n2 peti kausar oil\n2 peti kausar ghee\n10 box super biscuit\n5 box super cake 20 rupees waly",
+     "expect": [["SUG-001", 2, "kg"], ["FLR-001", 5, "tura"], ["PUL-006", 3, "tura"], ["PUL-005", 2, "tura"], ["PUL-001", 1, "bori"], ["TEA-001", 2, "darjan"], ["OIL-002", 2, "peti"], ["GHE-002", 2, "peti"], ["BIS-002", 10, "box"], ["CAK-001", 5, "box"]]},
+    {"id": "img04_rotated", "script": "Roman Urdu sentence, photo rotated 90 degrees, number words",
+     "text": "Teen carton oil do cartoon biscuits. Panch cartoon garam masala ka.",
+     "expect": [["OIL-001", 3, "carton"], ["BIS-001", 2, "carton"], ["SPC-003", 5, "carton"]]}
+  ]
+}
