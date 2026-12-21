@@ -3,24 +3,30 @@
 @import '@fontsource/noto-nastaliq-urdu/400.css';
 @import '@fontsource/noto-nastaliq-urdu/700.css';
 
+/* Design tokens. One calm green for actions, soft greys for everything else,
+   and small colour accents (sky, amber, rose, violet) only for status. */
 @theme {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --font-urdu: 'Noto Nastaliq Urdu', serif;
   --color-brand-50: #ecfdf5;
   --color-brand-100: #d1fae5;
+  --color-brand-200: #a7f3d0;
+  --color-brand-300: #6ee7b7;
+  --color-brand-400: #34d399;
   --color-brand-500: #10b981;
   --color-brand-600: #059669;
   --color-brand-700: #047857;
   --color-brand-800: #065f46;
   --color-brand-900: #064e3b;
+  --color-canvas: #f6f7f9;
 }
 
 html {
-  background: #f6f5f1;
+  background: var(--color-canvas);
 }
 
 body {
-  @apply font-sans text-stone-800 antialiased;
+  @apply font-sans text-slate-700 antialiased;
 }
 
 /* Urdu text: right-to-left, Nastaliq needs extra line height */
@@ -28,4 +34,53 @@ body {
   font-family: var(--font-urdu);
   direction: rtl;
   line-height: 2.1;
+}
+
+/* Typed text that may be Urdu (dir="auto") gets the Nastaliq font when the
+   browser decides it is right-to-left. */
+textarea:dir(rtl),
+input:dir(rtl),
+p:dir(rtl) {
+  font-family: var(--font-urdu), var(--font-sans);
+  line-height: 2.1;
+}
+
+/* Shared building blocks, so every page looks the same (Tailwind v4 custom utilities). */
+@utility card {
+  @apply rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)];
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition
+    focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-100 disabled:cursor-not-allowed disabled:opacity-45;
+}
+@utility btn-primary {
+  @apply btn bg-brand-600 text-white shadow-sm shadow-brand-900/10 hover:bg-brand-700;
+}
+@utility btn-secondary {
+  @apply btn border border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50;
+}
+@utility btn-ghost {
+  @apply btn px-3 text-slate-500 hover:bg-slate-100 hover:text-slate-800;
+}
+@utility field {
+  @apply w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 outline-none transition
+    placeholder:text-slate-400 hover:border-slate-300 focus:border-brand-500 focus:ring-4 focus:ring-brand-100;
+}
+@utility label {
+  @apply text-xs font-medium text-slate-500;
+}
+@utility pill {
+  @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fade-in {
+    animation: fade-in 0.25s ease-out;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
 }

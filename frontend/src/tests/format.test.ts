@@ -26,6 +26,7 @@ describe('format helpers', () => {
 describe('router', () => {
   it('reads pages from the hash', () => {
     expect(parseHash('#/')).toEqual({ name: 'home' })
+    expect(parseHash('#/orders')).toEqual({ name: 'orders' })
     expect(parseHash('#/drafts/abc')).toEqual({ name: 'review', draftId: 'abc' })
     expect(parseHash('#/drafts/abc/receipt')).toEqual({ name: 'receipt', draftId: 'abc' })
   })
