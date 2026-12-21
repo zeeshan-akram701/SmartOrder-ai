@@ -5,6 +5,7 @@ import { Icon } from '../../components/Icon'
 import { InputBadge, Loading, PageHeader, Spinner, Stepper } from '../../components/ui'
 import { formatMoney, formatNumber } from '../../lib/format'
 import { api } from '../../services/api'
+import { DeleteOrderDialog } from '../orders/DeleteOrderDialog'
 import type { Draft, Product, Unit } from '../../types/api'
 import { blankItem, isDirty, localProblems, toEditable, toUpdate, type EditableItem } from './editable'
 import { ItemRow } from './ItemRow'
@@ -20,6 +21,7 @@ export function DraftEditorPage({ draftId }: { draftId: string }) {
   const [busy, setBusy] = useState<'save' | 'confirm' | null>(null)
   const [error, setError] = useState<unknown>(null)
   const [showSource, setShowSource] = useState(true)
+  const [deleting, setDeleting] = useState(false)
 
   function load(d: Draft) {
     setDraft(d)
@@ -114,9 +116,18 @@ export function DraftEditorPage({ draftId }: { draftId: string }) {
         eyebrow={<Stepper current="Review" skipText={draft.input_type === 'text'} />}
         title="Check the order"
         actions={
-          <span className="rounded-lg bg-white px-2.5 py-1 font-mono text-xs text-slate-500 ring-1 ring-slate-200">
-            {draft.order_number} · v{draft.version}
-          </span>
+          <>
+            <span className="self-center rounded-lg bg-white px-2.5 py-1 font-mono text-xs text-slate-500 ring-1 ring-slate-200">
+              {draft.order_number} · v{draft.version}
+            </span>
+            <button
+              onClick={() => setDeleting(true)}
+              disabled={busy !== null}
+              className="btn-secondary py-1.5 text-rose-600 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700"
+            >
+              <Icon name="trash" className="h-4 w-4" /> Delete order
+            </button>
+          </>
         }
       >
         SmartOrder read the message and suggested these lines. Fix anything that is wrong. Nothing is final until you
@@ -261,6 +272,12 @@ export function DraftEditorPage({ draftId }: { draftId: string }) {
           ) : null}
         </aside>
       </div>
+
+      <DeleteOrderDialog
+        order={deleting ? { requestId: draft.request_id, orderNumber: draft.order_number, confirmed: false } : null}
+        onClose={() => setDeleting(false)}
+        onDeleted={() => navigate('/orders')}
+      />
     </div>
   )
 }

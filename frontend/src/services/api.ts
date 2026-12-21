@@ -47,6 +47,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     const body = await res.json().catch(() => null)
     throw new ApiError(res.status, body)
   }
+  if (res.status === 204) return undefined as T // e.g. after a delete: nothing to read
   return res.json() as Promise<T>
 }
 
@@ -70,6 +71,7 @@ export const api = {
       body: JSON.stringify({ text }),
     }),
   assetUrl: (requestId: string) => `${BASE}/order-requests/${requestId}/asset`,
+  deleteOrder: (requestId: string) => request<void>(`/order-requests/${requestId}`, { method: 'DELETE' }),
   recentOrders: (limit = 8) => request<OrderRequest[]>(`/order-requests?limit=${limit}`),
   getDraft: (id: string) => request<Draft>(`/drafts/${id}`),
   updateDraft: (id: string, body: DraftUpdate) =>

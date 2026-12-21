@@ -92,5 +92,6 @@ flow, files, how to test). Update this file and README when architecture changes
 - Done: Phase 5 voice and Phase 6 photo/OCR, with an editable transcript step before the
   draft (docs/decisions/0005). Accuracy in docs/evaluation.md.
 - Done: UI redesign (light, modern: sidebar, stepper, colour-coded product table, orders page, new receipt).
+- Done: delete orders (draft or confirmed) with a confirm dialog; DELETE /api/v1/order-requests/{id}. Hard delete, no schema change.
 - Next: collect and label the owner's handwriting photos, fine-tune TrOCR
   (docs/ocr-fine-tuning.md), test with real voice notes.

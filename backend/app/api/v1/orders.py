@@ -45,6 +45,14 @@ def get_order_request(
     return svc.request_to_dict(svc.get_request(db, settings, request_id))
 
 
+@router.delete("/order-requests/{request_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_order_request(
+    request_id: uuid.UUID, db: Session = Depends(get_db), settings: Settings = Depends(get_settings)
+) -> None:
+    """Delete an order (draft or confirmed) with its lines, history and uploaded file."""
+    svc.delete_request(db, settings, request_id)
+
+
 @router.get("/order-requests/{request_id}/draft", response_model=DraftOut)
 def get_request_draft(
     request_id: uuid.UUID, db: Session = Depends(get_db), settings: Settings = Depends(get_settings)

@@ -2,11 +2,13 @@ import { useEffect, useState } from 'react'
 import { navigate } from '../../app/useHashRoute'
 import { api } from '../../services/api'
 import type { OrderRequest } from '../../types/api'
+import { DeleteOrderDialog } from '../orders/DeleteOrderDialog'
 import { OrderCard } from '../orders/OrderCard'
 
 export function RecentOrders() {
   const [rows, setRows] = useState<OrderRequest[] | null>(null)
   const [failed, setFailed] = useState(false)
+  const [toDelete, setToDelete] = useState<OrderRequest | null>(null)
 
   useEffect(() => {
     api.recentOrders(6).then(setRows).catch(() => setFailed(true))
@@ -27,10 +29,18 @@ export function RecentOrders() {
       <ul className="mt-2 space-y-0.5">
         {rows?.map((r) => (
           <li key={r.id}>
-            <OrderCard r={r} compact />
+            <OrderCard r={r} compact onDelete={() => setToDelete(r)} />
           </li>
         ))}
       </ul>
+      <DeleteOrderDialog
+        order={toDelete && { requestId: toDelete.id, orderNumber: toDelete.order_number, confirmed: toDelete.status === 'confirmed' }}
+        onClose={() => setToDelete(null)}
+        onDeleted={(id) => {
+          setRows((all) => all?.filter((x) => x.id !== id) ?? null)
+          setToDelete(null)
+        }}
+      />
     </aside>
   )
 }

@@ -5,6 +5,7 @@ import { Icon } from '../../components/Icon'
 import { Loading, PageHeader, Spinner, Stepper } from '../../components/ui'
 import { api } from '../../services/api'
 import type { IntakeResult } from '../../types/api'
+import { DeleteOrderDialog } from '../orders/DeleteOrderDialog'
 
 // Step between "machine heard/read something" and "order draft".
 // Speech and handwriting recognition make mistakes, so the person fixes the
@@ -15,6 +16,7 @@ export function TranscriptCheckPage({ requestId }: { requestId: string }) {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<unknown>(null)
   const [showRaw, setShowRaw] = useState(false)
+  const [deleting, setDeleting] = useState(false)
 
   useEffect(() => {
     api
@@ -141,10 +143,19 @@ export function TranscriptCheckPage({ requestId }: { requestId: string }) {
               {busy ? 'Making order…' : 'Make order draft'}
               {!busy && <Icon name="arrow" className="h-4 w-4" />}
             </button>
+            <button onClick={() => setDeleting(true)} disabled={busy} className="btn-ghost ml-auto text-slate-400 hover:bg-rose-50 hover:text-rose-600">
+              <Icon name="trash" className="h-4 w-4" /> Delete
+            </button>
           </div>
           {error ? <ErrorBanner error={error} /> : null}
         </div>
       </div>
+
+      <DeleteOrderDialog
+        order={deleting ? { requestId, orderNumber: data.request.order_number, confirmed: false } : null}
+        onClose={() => setDeleting(false)}
+        onDeleted={() => navigate('/orders')}
+      />
     </div>
   )
 }
