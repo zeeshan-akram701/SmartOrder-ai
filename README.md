@@ -133,6 +133,7 @@ After editing, restart the API (or run `python -m app.seed.load`). Current rules
 | POST | `/api/v1/order-requests/{id}/process` | Send the checked text (`{"text": ...}`), get a draft back |
 | GET | `/api/v1/order-requests/{id}/asset` | The uploaded photo / audio |
 | GET | `/api/v1/order-requests` | Recent orders |
+| DELETE | `/api/v1/order-requests/{id}` | Delete an order (draft or confirmed) with its lines, history and uploaded file. Refused (409) if it was already sent to MaalHub |
 | GET | `/api/v1/drafts/{id}` | Read a draft |
 | PATCH | `/api/v1/drafts/{id}` | Save your edits (full list of lines) |
 | POST | `/api/v1/drafts/{id}/confirm` | Confirm (`{"confirmed": true}`); safe to repeat |

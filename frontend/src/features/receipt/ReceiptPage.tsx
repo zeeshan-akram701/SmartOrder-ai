@@ -6,6 +6,7 @@ import { Icon } from '../../components/Icon'
 import { Loading, PageHeader, Spinner, Stepper } from '../../components/ui'
 import { api } from '../../services/api'
 import type { Draft, Unit } from '../../types/api'
+import { DeleteOrderDialog } from '../orders/DeleteOrderDialog'
 import { Receipt } from './Receipt'
 
 export function ReceiptPage({ draftId }: { draftId: string }) {
@@ -13,6 +14,7 @@ export function ReceiptPage({ draftId }: { draftId: string }) {
   const [units, setUnits] = useState<Unit[]>([])
   const [error, setError] = useState<unknown>(null)
   const [downloading, setDownloading] = useState(false)
+  const [deleting, setDeleting] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -100,8 +102,20 @@ export function ReceiptPage({ draftId }: { draftId: string }) {
             </div>
           )}
           {error ? <ErrorBanner error={error} /> : null}
+          <button
+            onClick={() => setDeleting(true)}
+            className="btn-ghost w-full text-slate-400 hover:bg-rose-50 hover:text-rose-600"
+          >
+            <Icon name="trash" className="h-4 w-4" /> Delete this order
+          </button>
         </div>
       </div>
+
+      <DeleteOrderDialog
+        order={deleting ? { requestId: draft.request_id, orderNumber: draft.order_number, confirmed: true } : null}
+        onClose={() => setDeleting(false)}
+        onDeleted={() => navigate('/orders')}
+      />
     </div>
   )
 }

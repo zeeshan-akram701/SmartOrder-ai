@@ -4,6 +4,7 @@ import { Icon } from '../../components/Icon'
 import { Loading, PageHeader } from '../../components/ui'
 import { api } from '../../services/api'
 import type { OrderRequest } from '../../types/api'
+import { DeleteOrderDialog } from './DeleteOrderDialog'
 import { OrderCard } from './OrderCard'
 
 const FILTERS = [
@@ -17,6 +18,7 @@ export function OrdersPage() {
   const [rows, setRows] = useState<OrderRequest[] | null>(null)
   const [failed, setFailed] = useState(false)
   const [filter, setFilter] = useState<Filter>('all')
+  const [toDelete, setToDelete] = useState<OrderRequest | null>(null)
 
   useEffect(() => {
     api.recentOrders(100).then(setRows).catch(() => setFailed(true))
@@ -38,7 +40,7 @@ export function OrdersPage() {
           </button>
         }
       >
-        Every order you started, newest first. Open one to finish checking it or to download its receipt again.
+        Every order you started, newest first. Open one to finish checking it or to download its receipt again, or delete the ones you don't need.
       </PageHeader>
 
       <div className="flex gap-1 rounded-xl bg-slate-100 p-1 text-sm sm:inline-flex" role="tablist" aria-label="Filter orders">
@@ -72,10 +74,19 @@ export function OrdersPage() {
       <ul className="grid gap-3 md:grid-cols-2">
         {shown.map((r) => (
           <li key={r.id}>
-            <OrderCard r={r} />
+            <OrderCard r={r} onDelete={() => setToDelete(r)} />
           </li>
         ))}
       </ul>
+
+      <DeleteOrderDialog
+        order={toDelete && { requestId: toDelete.id, orderNumber: toDelete.order_number, confirmed: toDelete.status === 'confirmed' }}
+        onClose={() => setToDelete(null)}
+        onDeleted={(id) => {
+          setRows((all) => all?.filter((x) => x.id !== id) ?? null)
+          setToDelete(null)
+        }}
+      />
     </div>
   )
 }

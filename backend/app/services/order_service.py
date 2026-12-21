@@ -6,6 +6,7 @@ The API layer (app/api) only translates HTTP <-> these functions.
 import secrets
 import uuid
 from datetime import UTC, datetime
+from pathlib import Path
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
@@ -385,3 +386,38 @@ def request_to_dict(request: OrderRequest) -> dict:
         "customer_name": draft.customer_name if draft else None,
         "error_code": request.error_code,
     }
+
+
+def delete_request(db: Session, settings: Settings, request_id: uuid.UUID) -> None:
+    """Delete one order completely: request, draft, lines, history and uploaded file.
+
+    Works for drafts and confirmed orders (the owner asked to be able to clear both).
+    The only exception: an order already handed to MaalHub stays, because MaalHub
+    is the real record then and deleting our copy would not cancel it there.
+    """
+    request = get_request(db, settings, request_id)
+    draft = request.draft
+    if draft is not None:
+        sent = db.scalar(
+            select(IntegrationAttempt.id)
+            .where(IntegrationAttempt.draft_id == draft.id, IntegrationAttempt.status == "succeeded")
+            .limit(1)
+        )
+        if sent is not None:
+            raise AppError("ORDER_ALREADY_SENT", "This order was already sent to MaalHub and cannot be deleted here.",
+                           status_code=409)
+        # These two tables have no ORM relationship, so remove their rows by hand
+        # (SQLite in tests does not run the database's ON DELETE CASCADE).
+        for model in (ReviewEvent, IntegrationAttempt):
+            for row in db.scalars(select(model).where(model.draft_id == draft.id)):
+                db.delete(row)
+        db.delete(draft)  # its lines go with it (cascade on OrderDraft.items)
+    files = [a.storage_key for a in request.assets]
+    db.delete(request)  # assets and transcripts go with it
+    db.commit()
+    # Remove the voice note / photo from disk only after the database delete worked.
+    folder = Path(settings.upload_dir).resolve()
+    for key in files:
+        path = (folder / key).resolve()
+        if path.parent == folder:  # never touch anything outside the upload folder
+            path.unlink(missing_ok=True)
