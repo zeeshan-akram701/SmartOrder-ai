@@ -31,3 +31,15 @@ def test_no_risky_guess_for_short_words():
 def test_urdu_lines_untouched_and_dashes_removed():
     assert correct_text("چینی 2 بوریاں", VOCAB) == "چینی 2 بوریاں"
     assert correct_text("10 box-super biscuit", VOCAB) == "10 box super biscuit"
+
+
+def test_urdu_spelling_repair_fixes_one_letter_and_glued_words():
+    vocab = build_vocabulary(["دال مسور", "درجن", "کلو", "عدد", "صابن"], priority=["پندرہ", "دو", "کلو", "درجن", "عدد"])
+    assert correct_text("پندہ کلو دال مسود", vocab) == "پندرہ کلو دال مسور"  # lost / wrong letter
+    assert correct_text("دودرجن صابن", vocab) == "دو درجن صابن"  # two words glued
+    assert correct_text("3کلو صابن", vocab) == "3 کلو صابن"  # number glued to the unit
+
+
+def test_urdu_spelling_repair_leaves_unknown_words_alone():
+    vocab = build_vocabulary(["چینی", "ایک"], priority=["ایک"])
+    assert correct_text("2 پیکٹ سرف ایکس", vocab) == "2 پیکٹ سرف ایکس"  # 'ایکس' must not become 'ایک'

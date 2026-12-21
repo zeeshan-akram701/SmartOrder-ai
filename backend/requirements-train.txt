@@ -13,3 +13,7 @@ sentencepiece==0.2.3
 protobuf==7.37.1
 rapidfuzz==4.0.1
 pillow==13.0.0
+# Urdu handwriting model (scripts/handwriting/): synthetic lines + CRNN training
+fonttools==4.69.1
+opencv-python==5.1.0.95
+numpy==2.5.5

@@ -67,7 +67,7 @@ def _speech_provider(size: str, device: str, compute: str, root: str, max_second
 
 
 @lru_cache
-def _ocr_provider(name: str, trocr_model: str):
+def _ocr_provider(name: str, trocr_model: str, urdu_model: str = ""):
     if name == "rapidocr":
         from app.services.ocr.rapid import RapidOCRProvider
 
@@ -76,6 +76,10 @@ def _ocr_provider(name: str, trocr_model: str):
         from app.services.ocr.trocr import TrOCRProvider
 
         return TrOCRProvider(trocr_model)
+    if name == "urdu":
+        from app.services.ocr.urdu import UrduHandwritingProvider
+
+        return UrduHandwritingProvider(urdu_model)
     raise AppError("CONFIG_ERROR", f"Unknown OCR_PROVIDER '{name}'.", 500)
 
 
@@ -86,7 +90,7 @@ def get_speech_provider(settings: Settings):
 
 
 def get_ocr_provider(settings: Settings):
-    return _ocr_provider(settings.ocr_provider, settings.trocr_model)
+    return _ocr_provider(settings.ocr_provider, settings.trocr_model, settings.urdu_ocr_model)
 
 
 def _store(settings: Settings, data: bytes, suffix: str) -> str:

@@ -47,10 +47,13 @@ class Settings(BaseSettings):
     whisper_compute_type: str = "int8"
     whisper_download_root: str = ""  # empty = Hugging Face cache folder
 
-    # OCR engine (runs locally): "rapidocr" (default) or "trocr" (handwriting model)
+    # OCR engine (runs locally): "rapidocr" (default), "trocr" (handwriting model) or
+    # "urdu" (our own Urdu handwriting model, trained with scripts/handwriting/)
     ocr_provider: str = "rapidocr"
     # TrOCR model: a Hugging Face repo id, or a local folder with your fine-tuned model
     trocr_model: str = "Xenova/trocr-small-handwritten"
+    # Folder with model.onnx + charset.json of the Urdu handwriting model
+    urdu_ocr_model: str = "../models/urdu-handwriting"
 
     # Empty = no MaalHub connection. Orders are confirmed locally only.
     maalhub_api_base_url: str = ""
