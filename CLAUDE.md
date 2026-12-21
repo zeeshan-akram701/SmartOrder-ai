@@ -41,7 +41,8 @@ optional handoff to MaalHub. The user can download a confirmed order as a PNG re
 - No real catalogue: `backend/app/data/catalogue.json` is a demo list of ~30 kiryana items.
 - No cloud or online AI APIs. This is the owner's deep-learning project: everything runs locally.
 - Units: tura = 50 kg (all products), bori = 50 kg (all products, "bags" = bori),
-  darjan = 12 pieces, peti = per product (set in catalogue.json). See `backend/app/data/units.json`.
+  darjan = 12 pieces, peti = 12 of the product's own unit for every countable product
+  (owner, Dec 2026, "for now"; set per product in catalogue.json so it can change later). See `backend/app/data/units.json`.
 
 ## Layout
 
@@ -67,7 +68,9 @@ backend/app/
 backend/scripts/     evaluate.py (accuracy), make_line_crops.py + finetune_trocr.py (OCR training)
 backend/migrations/  Alembic
 frontend/src/
-  features/order-input (text/voice/photo), transcript-check, order-confirmation, receipt
+  app/               shell (sidebar on desktop, top bar on phones) + hash router
+  components/        Icon set, shared UI (PageHeader, Stepper, badges); styles in index.css (@utility card/btn/field)
+  features/order-input (text/voice/photo), transcript-check, order-confirmation, receipt, orders (list page)
   services/api.ts    typed API client
 ```
 
@@ -88,5 +91,6 @@ flow, files, how to test). Update this file and README when architecture changes
   review/confirm flow, PNG receipt).
 - Done: Phase 5 voice and Phase 6 photo/OCR, with an editable transcript step before the
   draft (docs/decisions/0005). Accuracy in docs/evaluation.md.
+- Done: UI redesign (light, modern: sidebar, stepper, colour-coded product table, orders page, new receipt).
 - Next: collect and label the owner's handwriting photos, fine-tune TrOCR
   (docs/ocr-fine-tuning.md), test with real voice notes.
