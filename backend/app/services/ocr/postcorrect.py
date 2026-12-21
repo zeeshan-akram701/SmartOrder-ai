@@ -173,12 +173,73 @@ def correct_line(line: str, vocab: set[str]) -> str:
     return " ".join(fixed)
 
 
+_URDU = re.compile(r"[\u0600-\u06ff]")
+
+
+def _urdu_match(word: str, vocab: set[str]) -> str | None:
+    """Closest known Urdu word. Handwriting models often get one letter wrong
+    ('پندہ' for 'پندرہ', 'مسود' for 'مسور'), so 1 edit is allowed (2 for long words).
+    Only a single clear winner is used: a wrong guess is worse than no guess."""
+    from rapidfuzz.distance import Levenshtein
+
+    if len(word) < 3 or word in vocab:
+        return None
+    limit = 1 if len(word) <= 5 else 2
+    best: list[tuple[int, int, str]] = []
+    priority = getattr(vocab, "priority", set())
+    for w in vocab:
+        if not _URDU.search(w) or abs(len(w) - len(word)) > limit:
+            continue
+        # changing the length (a lost or extra letter) only into long unit/number words:
+        # 'پندہ' -> 'پندرہ' is safe, 'ایکس' -> 'ایک' is not
+        if len(w) != len(word) and (w not in priority or len(w) < 5):
+            continue
+        d = Levenshtein.distance(word, w, score_cutoff=limit)
+        if d <= limit:
+            best.append((d, 0 if w in priority else 1, w))
+    if not best:
+        return None
+    best.sort()
+    if len(best) > 1 and best[1][:2] == best[0][:2]:
+        return None  # two equally good guesses: leave it for the person to fix
+    return best[0][2]
+
+
+def correct_urdu_line(line: str, vocab: set[str]) -> str:
+    """Urdu line: nudge each unknown word to a known word, or split two glued words."""
+    line = re.sub(r"(\d)(?=[\u0600-\u06ff])|(?<=[\u0600-\u06ff])(\d)", lambda m: (m.group(1) or "") + " " + (m.group(2) or ""), line)
+    out = []
+    for tok in line.split():
+        if tok in vocab or not _URDU.search(tok) or any(c.isdigit() for c in tok):
+            out.append(tok)
+            continue
+        exact = next(([tok[:i], tok[i:]] for i in range(2, len(tok) - 1)
+                      if tok[:i] in vocab and tok[i:] in vocab), None)
+        if exact:  # 'دودرجن' -> 'دو درجن'
+            out.extend(exact)
+            continue
+        hit = _urdu_match(tok, vocab)
+        if hit:
+            out.append(hit)
+            continue
+        split = None
+        for i in range(2, len(tok) - 1):  # 'کلودال' -> 'کلو دال'
+            a, b = tok[:i], tok[i:]
+            fa = a if a in vocab else _urdu_match(a, vocab)
+            fb = b if b in vocab else _urdu_match(b, vocab)
+            if fa and fb and (a in vocab or b in vocab):
+                split = [fa, fb]
+                break
+        out.extend(split or [tok])
+    return " ".join(out)
+
+
 def correct_text(text: str, vocab: set[str]) -> str:
-    """Correct every line. Script other than Latin (Urdu) is left alone."""
+    """Correct every line (Latin and Urdu script)."""
     lines = []
     for line in text.splitlines():
-        if re.search(r"[\u0600-\u06ff]", line):
-            lines.append(line.strip())
+        if _URDU.search(line):
+            lines.append(correct_urdu_line(line.strip(), vocab))
         else:
             fixed = correct_line(line, vocab)
             if fixed:

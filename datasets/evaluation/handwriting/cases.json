@@ -1,0 +1,28 @@
+{
+  "_comment": "Held-out test pages for the Urdu handwriting model: the model NEVER trained on these 7 photos. The photos are private and NOT committed: put them in datasets/raw/handwriting/test_photos/ named <id>.jpg ('photo' = the original WhatsApp file name). 'text' = what is written (Western digits). 'expect' = [sku, quantity, unit] for products that are in the demo catalogue; other products (dry fruits, shampoo, toothpaste) count only in CER.",
+  "cases": [
+    {"id": "hw01_dry_fruits", "photo": "WhatsApp Image 2026-12-21 at 4.56.31 PM.jpeg", "script": "table: product right, quantity left",
+     "text": "بادام 1 کلو\nکاجو 500 گرام\nپستہ 3 پاؤ\nکشمش 2 کلو",
+     "expect": []},
+    {"id": "hw02_soap_matches", "photo": "WhatsApp Image 2026-12-21 at 4.56.32 PM.jpeg", "script": "sideways photo, table",
+     "text": "کپڑے دھونے والا صابن 6 عدد\nماچس 1 پیکٹ\nسرف 2 پیکٹ",
+     "expect": [["SOP-002", 6, "piece"], ["MAT-001", 1, "packet"], ["DET-001", 2, "packet"]]},
+    {"id": "hw03_number_words", "photo": "WhatsApp Image 2026-12-21 at 4.56.36 PM (1).jpeg", "script": "sideways photo, numbers as words",
+     "text": "دو درجن صابن\nبارہ عدد شیمپو\nچھ پیکٹ سرف\nچار ٹوتھ پیسٹ",
+     "expect": [["SOP-001", 2, "darjan"], ["DET-001", 6, "packet"]]},
+    {"id": "hw04_daal", "photo": "WhatsApp Image 2026-12-21 at 4.56.39 PM (1).jpeg", "script": "sideways photo, numbers as words",
+     "text": "پندرہ کلو چاول\nدس کلو دال چنا\nپانچ کلو دال مسور\nدو کلو سفید چنے",
+     "expect": [["PUL-001", 10, "kg"], ["PUL-002", 5, "kg"], ["PUL-005", 2, "kg"]],
+     "notes": "'chawal' alone is ambiguous (basmati or sella), so it is not scored."},
+    {"id": "hw05_half_kilo", "photo": "WhatsApp Image 2026-12-21 at 4.56.41 PM (1).jpeg", "script": "sideways photo, aadha, pao",
+     "text": "آدھا کلو گھی\n3 پاؤ بادام\n2 پاؤ گری\n2 پیکٹ سرف ایکسل\n2 پیکٹ اچار",
+     "expect": [["GHE-001", 0.5, "kg"], ["DET-001", 2, "packet"]]},
+    {"id": "hw06_cartons", "photo": "WhatsApp Image 2026-12-21 at 4.56.42 PM (1).jpeg", "script": "sideways photo, numbers as words",
+     "text": "چار کارٹن صابن\nدو درجن ٹوتھ پیسٹ\nدس پیکٹ سرف\nپانچ لیٹر کوکنگ آئل",
+     "expect": [["SOP-001", 4, "carton"], ["DET-001", 10, "packet"], ["OIL-001", 5, "litre"]]},
+    {"id": "hw07_aaj_ka_saman", "photo": "WhatsApp Image 2026-12-21 at 4.56.44 PM (1).jpeg", "script": "bullets, mixed digits",
+     "text": "آج کا سامان\nآئل 4 کارٹن\nچینی 2 بوریاں\nآٹا 20 کلو\nچاول 10 کلو\nدال 5 کلو",
+     "expect": [["OIL-001", 4, "carton"], ["SUG-001", 2, "bori"], ["FLR-001", 20, "kg"]],
+     "notes": "Same page as img02_urdu. The oil digit is read here as 4 (the writer's 4, as on the other pages); img02_urdu has 6. Owner to confirm."}
+  ]
+}

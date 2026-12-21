@@ -2,6 +2,7 @@
 
     python scripts/evaluate.py voice                 # all cases in datasets/evaluation/voice
     python scripts/evaluate.py images --images DIR   # photos named <case id>.jpg in DIR
+    python scripts/evaluate.py images --ocr urdu --cases ../datasets/evaluation/handwriting/cases.json --images DIR
 
 For every case we run the REAL pipeline (speech/OCR -> clean-up -> parser ->
 catalogue matcher -> unit rules) and compare the order lines with the expected
@@ -135,12 +136,17 @@ def run_images(args) -> list[dict]:
     from app.services.ocr.trocr import TrOCRProvider
     from app.services.ocr_service import ocr_vocabulary
 
-    folder = ROOT / "datasets" / "evaluation" / "images"
-    cases = json.loads((folder / "cases.json").read_text(encoding="utf-8"))["cases"]
+    cases_file = Path(args.cases) if args.cases else ROOT / "datasets" / "evaluation" / "images" / "cases.json"
+    cases = json.loads(cases_file.read_text(encoding="utf-8"))["cases"]
     photos = Path(args.images)
     entries, rules = catalogue()
     vocab = ocr_vocabulary(entries)
-    ocr = TrOCRProvider(args.trocr_model) if args.ocr == "trocr" else RapidOCRProvider()
+    if args.ocr == "urdu":
+        from app.services.ocr.urdu import UrduHandwritingProvider
+
+        ocr = UrduHandwritingProvider(args.urdu_model)
+    else:
+        ocr = TrOCRProvider(args.trocr_model) if args.ocr == "trocr" else RapidOCRProvider()
     rows = []
     for case in cases:
         path = next((p for p in photos.glob(f"{case['id']}.*")), None)
@@ -169,7 +175,10 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("kind", choices=["voice", "images"])
     ap.add_argument("--images", default=str(ROOT / "datasets" / "raw" / "images"))
-    ap.add_argument("--ocr", default="rapidocr", choices=["rapidocr", "trocr"])
+    ap.add_argument("--ocr", default="rapidocr", choices=["rapidocr", "trocr", "urdu"])
+    ap.add_argument("--urdu-model", default=str(ROOT / "models" / "urdu-handwriting"),
+                    help="folder with model.onnx + charset.json of the Urdu handwriting model")
+    ap.add_argument("--cases", help="ground-truth file (default: datasets/evaluation/images/cases.json)")
     ap.add_argument("--trocr-model", default="Xenova/trocr-small-handwritten",
                     help="Hugging Face repo id or a local folder with a fine-tuned model")
     ap.add_argument("--model", help="Whisper size to test, e.g. base, small, medium")

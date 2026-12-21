@@ -149,7 +149,7 @@ Errors always look like `{"error": {"code", "message", "details", "request_id"}}
 ```
 backend/    FastAPI app, database models, parser, matcher, tests
 frontend/   React app (input → review → receipt)
-docs/       blueprint, decisions, evaluation results, OCR fine-tuning guide
+docs/       blueprint, decisions, evaluation results, OCR fine-tuning + Urdu handwriting model guides
 datasets/   evaluation cases + synthetic test voices (private photos go in datasets/raw/, ignored)
 CLAUDE.md   instructions for Claude Code working on this repo
 ```
@@ -159,7 +159,8 @@ CLAUDE.md   instructions for Claude Code working on this repo
 - The parser is rule-based. Very chatty messages may need manual fixes on the review screen.
 - Prices are optional and typed by you; SmartOrder is not the source of truth for prices.
 - MaalHub is not connected yet (status shows "not connected").
-- Handwritten **Urdu script** photos are not read well yet (0 of 5 lines on our test photo).
-  The plan is to fine-tune the handwriting model on your own labelled photos:
-  [docs/ocr-fine-tuning.md](docs/ocr-fine-tuning.md).
+- Handwritten **Urdu script** photos: use our own Urdu handwriting model (`OCR_PROVIDER=urdu`).
+  On 7 unseen pages it gets 13 of 16 order lines fully right (RapidOCR: 0). It was trained on one
+  writer, so other handwriting reads worse until more photos are added:
+  [docs/handwriting-model.md](docs/handwriting-model.md).
 - Spoken corrections ("do kilo... nahi, teen kilo") are not understood: fix them on the check screen.

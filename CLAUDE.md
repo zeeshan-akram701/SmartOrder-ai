@@ -16,8 +16,8 @@ optional handoff to MaalHub. The user can download a confirmed order as a PNG re
 - Backend: Python 3.11+ + FastAPI
 - Database: PostgreSQL 16, SQLAlchemy 2 + Alembic
 - Text matching: rule-based parser + RapidFuzz (no heavy model)
-- Voice: Faster-Whisper small, int8, CPU. Photos: RapidOCR (default) or TrOCR small int8 ONNX
-  (fine-tunable, see docs/ocr-fine-tuning.md). ALL models run locally: no cloud AI APIs (owner rule).
+- Voice: Faster-Whisper small, int8, CPU. Photos: RapidOCR (default), TrOCR small int8 ONNX
+  (docs/ocr-fine-tuning.md), or our own Urdu handwriting CRNN (OCR_PROVIDER=urdu, docs/handwriting-model.md). ALL models run locally: no cloud AI APIs (owner rule).
 - Tests: Pytest + HTTPX (backend), Vitest + React Testing Library (frontend)
 
 ## Non-negotiable rules
@@ -59,13 +59,15 @@ backend/app/
     units/           unit spellings + conversion rules
     drafts/          line building, warnings (blocking vs info)
     speech/          Faster-Whisper provider (voice -> text)
-    ocr/             RapidOCR + TrOCR providers, image cleanup, OCR spelling repair
+    ocr/             RapidOCR + TrOCR + Urdu CRNN providers, handwriting line finder (lines.py),
+                     image cleanup, OCR spelling repair (Latin + Urdu)
     intake_service.py upload -> transcript_review -> process (checked text -> draft)
     integration/     MaalHub adapter (not_configured for now)
     order_service.py create / edit / confirm use cases
-  data/              catalogue.json, units.json (editable business data)
+  data/              catalogue.json, units.json, urdu_words.txt (editable business data)
   seed/load.py       loads data/ into the DB (python -m app.seed.load; also on API start)
-backend/scripts/     evaluate.py (accuracy), make_line_crops.py + finetune_trocr.py (OCR training)
+backend/scripts/     evaluate.py (accuracy), make_line_crops.py + finetune_trocr.py (TrOCR training),
+                     handwriting/ (Urdu CRNN: fonts, synthetic lines, cut_lines, train + export)
 backend/migrations/  Alembic
 frontend/src/
   app/               shell (sidebar on desktop, top bar on phones) + hash router
@@ -93,5 +95,7 @@ flow, files, how to test). Update this file and README when architecture changes
   draft (docs/decisions/0005). Accuracy in docs/evaluation.md.
 - Done: UI redesign (light, modern: sidebar, stepper, colour-coded product table, orders page, new receipt).
 - Done: delete orders (draft or confirmed) with a confirm dialog; DELETE /api/v1/order-requests/{id}. Hard delete, no schema change.
-- Next: collect and label the owner's handwriting photos, fine-tune TrOCR
-  (docs/ocr-fine-tuning.md), test with real voice notes.
+- Done: own Urdu handwriting model (CRNN+CTC, docs/decisions/0006): new line finder, 120k synthetic
+  lines + fine-tune on 104 of the owner's lines. Held-out 7 pages: 13/16 order lines right (was 0).
+  Weights are not in git (models/ ignored); shared as a file.
+- Next: more labelled photos (other writers too) and retrain; test with real voice notes.
